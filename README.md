@@ -1,0 +1,2 @@
+# MODAVÉ Frontend
+Standalone HTML, CSS and JavaScript demo. Extract the folder and run `python -m http.server 8000` inside it, then visit http://localhost:8000. Alternatively use VS Code Live Server. No dependencies. Four local product images are included; other images use external illustrative URLs and require internet. Cart, wishlist, inventory and demo order history use localStorage. No secure authentication, backend, real payments or delivery. Use sample checkout information only. This is not a replacement for the full Flask competition project.
