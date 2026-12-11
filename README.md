@@ -179,3 +179,4 @@ MODAVE/
 - **Simulated Payments:** `UPI` and `CARD` options simulate instant confirmation without integrating a live third-party payment gateway (e.g., Razorpay/Stripe).
 - **External Stock Photography:** Four primary menswear product images are bundled locally in `static/images/`; remaining product photos use external Unsplash URLs (with an automatic branded SVG fallback if offline).
 - **Order Lifecycle Progression:** Newly placed orders start in `Confirmed` status; an administrative fulfillment dashboard for transitioning orders through `Shipped` and `Delivered` is outside the current customer storefront scope.
+- **Serverless SQLite on Vercel:** `vercel.json` and `config.py` are pre-configured so the app can deploy on Vercel using `/tmp/modave.db` for demo evaluation; however, `/tmp` storage is ephemeral across serverless cold starts, so long-term production persistence on Vercel would require switching `backend/db.py` to a managed Postgres/libSQL database.
