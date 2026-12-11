@@ -679,6 +679,320 @@ SEED_PRODUCTS = [
             ("Smoked Noir", "#1b1b1d", 6),
         ],
     },
+    # ==================== TRENDING EDIT (3 PER SECTION) ====================
+    {
+        "slug": "rib-knit-retro-polo",
+        "sku": "MDV-M-107",
+        "name": "Rib-Knit Retro Polo",
+        "category": "Men",
+        "price": 1999,
+        "original_price": 2499,
+        "short_description": "Fine-ribbed cotton-blend Johnny-collar polo with relaxed retro-sport drape.",
+        "description": (
+            "Woven in a breathable vertical rib knit with a buttonless open Johnny collar, "
+            "dropped shoulders, and clean tubular cuffs for effortless modern smart-casual layering."
+        ),
+        "fabric_care": "70% Organic Cotton, 30% Viscose · Machine wash cold flat dry",
+        "fit_notes": "Relaxed modern fit. True to size.",
+        "image_url": _unsplash("photo-1586363104862-3a5e2ab60d99"),
+        "gallery_images": [
+            _unsplash("photo-1586363104862-3a5e2ab60d99"),
+            _unsplash("photo-1598033129183-c4f50c736f10"),
+        ],
+        "badge": "TRENDING",
+        "sizes": ["S", "M", "L", "XL"],
+        "colors": [
+            ("Ecru", "#ece6d8", 10),
+            ("Forest", "#2c3d32", 7),
+            ("Obsidian", "#161618", 8),
+        ],
+    },
+    {
+        "slug": "boxy-utility-overshirt",
+        "sku": "MDV-M-108",
+        "name": "Boxy Utility Overshirt",
+        "category": "Men",
+        "price": 2899,
+        "original_price": 3499,
+        "short_description": "Heavyweight brushed twill overshirt with twin bellows pockets and boxy cut.",
+        "description": (
+            "Designed to bridge the gap between crisp shirting and light outerwear. "
+            "Constructed in 310 GSM enzyme-washed cotton twill with concealed placket snaps."
+        ),
+        "fabric_care": "100% Brushed Cotton Twill · Machine wash cold",
+        "fit_notes": "Boxy relaxed cut designed for layering over tees.",
+        "image_url": _unsplash("photo-1620799140408-edc6dcb6d633"),
+        "gallery_images": [
+            _unsplash("photo-1620799140408-edc6dcb6d633"),
+            _unsplash("photo-1521572163474-6864f9cf17ab"),
+        ],
+        "badge": "TRENDING",
+        "sizes": ["S", "M", "L", "XL"],
+        "colors": [
+            ("Stone Khaki", "#bfb49f", 9),
+            ("Slate Blue", "#3d4c5c", 6),
+        ],
+    },
+    {
+        "slug": "relaxed-harrington-jacket",
+        "sku": "MDV-M-109",
+        "name": "Relaxed Harrington Jacket",
+        "category": "Men",
+        "price": 3999,
+        "original_price": 4799,
+        "short_description": "Stand-collar zip blouson in water-repellent cotton gabardine with raglans.",
+        "description": (
+            "A contemporary spin on the heritage blouson featuring a two-button funnel collar, "
+            "angled welt pockets, and smooth breathable cotton-check lining."
+        ),
+        "fabric_care": "65% Cotton, 35% Recycled Nylon · Dry clean or gentle cold wash",
+        "fit_notes": "Relaxed cropped silhouette.",
+        "image_url": _unsplash("photo-1551488831-00ddcb6c6bd3"),
+        "gallery_images": [
+            _unsplash("photo-1551488831-00ddcb6c6bd3"),
+            _unsplash("photo-1556821840-3a63f95609a7"),
+        ],
+        "badge": "TRENDING",
+        "sizes": ["S", "M", "L", "XL"],
+        "colors": [
+            ("Espresso", "#3b2a22", 6),
+            ("Midnight", "#1a202c", 8),
+        ],
+    },
+    {
+        "slug": "oversized-moto-bomber",
+        "sku": "MDV-W-207",
+        "name": "Oversized Moto Bomber",
+        "category": "Women",
+        "price": 4699,
+        "original_price": 5699,
+        "short_description": "Sculptural grained faux-leather bomber with bold 80s-inspired shoulder line.",
+        "description": (
+            "Statement outerwear crafted from supple matte vegan leather with exaggerated shoulders, "
+            "gathered elasticated hem, and brushed antique zip hardware."
+        ),
+        "fabric_care": "100% Polyurethane Coated Viscose · Wipe clean with damp cloth",
+        "fit_notes": "Intentional oversized sculptural fit.",
+        "image_url": _unsplash("photo-1551232864-3f0890e580d9"),
+        "gallery_images": [
+            _unsplash("photo-1551232864-3f0890e580d9"),
+            _unsplash("photo-1544441893-675973e31985"),
+        ],
+        "badge": "TRENDING",
+        "sizes": ["XS", "S", "M", "L"],
+        "colors": [
+            ("Deep Espresso", "#32201b", 6),
+            ("Noir", "#141416", 9),
+        ],
+    },
+    {
+        "slug": "asymmetric-draped-midi-dress",
+        "sku": "MDV-W-208",
+        "name": "Asymmetric Draped Midi Dress",
+        "category": "Women",
+        "price": 3299,
+        "original_price": 3999,
+        "short_description": "One-shoulder satin-bias evening dress with fluid waterfall side drape.",
+        "description": (
+            "Cut on the bias for liquid movement, this asymmetric silhouette pairs a sculpted "
+            "one-shoulder neckline with an understated side gather and ankle-grazing hem."
+        ),
+        "fabric_care": "100% EcoVero Satin Viscose · Hand wash cold or dry clean",
+        "fit_notes": "Bias-cut skimming fit. True to size.",
+        "image_url": _unsplash("photo-1566174053879-31528523f8ae"),
+        "gallery_images": [
+            _unsplash("photo-1566174053879-31528523f8ae"),
+            _unsplash("photo-1572804013309-59a88b7e92f1"),
+        ],
+        "badge": "TRENDING",
+        "sizes": ["XS", "S", "M", "L"],
+        "colors": [
+            ("Burgundy", "#5c1f29", 5),
+            ("Obsidian", "#151517", 8),
+        ],
+    },
+    {
+        "slug": "textured-boucle-cardigan",
+        "sku": "MDV-W-209",
+        "name": "Textured Bouclé Cardigan",
+        "category": "Women",
+        "price": 2599,
+        "original_price": 3199,
+        "short_description": "Tactile looped bouclé-knit cropped jacket cardigan with contrast trims.",
+        "description": (
+            "Textured artisanal bouclé yarn knitted into a polished cropped silhouette featuring "
+            "raw-edge braided placket trim and brushed gold dome buttons."
+        ),
+        "fabric_care": "52% Cotton, 38% Recycled Acrylic, 10% Wool · Hand wash cold flat dry",
+        "fit_notes": "Boxy cropped silhouette.",
+        "image_url": _unsplash("photo-1434389677669-e08b4cac3105"),
+        "gallery_images": [
+            _unsplash("photo-1434389677669-e08b4cac3105"),
+            _unsplash("photo-1541099649105-f69ad21f3246"),
+        ],
+        "badge": "TRENDING",
+        "sizes": ["XS", "S", "M", "L"],
+        "colors": [
+            ("Ivory Cream", "#efe9dd", 7),
+            ("Charcoal", "#27272a", 6),
+        ],
+    },
+    {
+        "slug": "retro-track-coord-set",
+        "sku": "MDV-K-307",
+        "name": "Retro Track Co-Ord Set",
+        "category": "Kids",
+        "price": 1499,
+        "original_price": 1899,
+        "short_description": "Colour-blocked heritage funnel-neck zip top and wide-leg track pants.",
+        "description": (
+            "Inspired by retro athletic silhouettes, crafted in soft double-knit interlock cotton "
+            "with piping seams and comfort-stretch waistband for active days."
+        ),
+        "fabric_care": "85% Cotton, 15% Recycled Polyester · Machine wash warm",
+        "fit_notes": "Relaxed athletic fit.",
+        "image_url": _unsplash("photo-1503919545889-aef636e10ad4"),
+        "gallery_images": [
+            _unsplash("photo-1503919545889-aef636e10ad4"),
+            _unsplash("photo-1471286174890-9c112ffca5b4"),
+        ],
+        "badge": "TRENDING",
+        "sizes": ["4-6Y", "6-8Y", "8-10Y", "10-12Y"],
+        "colors": [
+            ("Forest / Cream", "#2d4537", 9),
+            ("Navy / Bone", "#212d42", 8),
+        ],
+    },
+    {
+        "slug": "cargo-utility-junior-trousers",
+        "sku": "MDV-K-308",
+        "name": "Cargo Utility Junior Trousers",
+        "category": "Kids",
+        "price": 1199,
+        "original_price": 1499,
+        "short_description": "Wide-leg ripstop cotton cargos with gusseted flap pockets and drawstring waist.",
+        "description": (
+            "Playground-ready utility trousers featuring reinforced knee pleats, roomy side cargo "
+            "pockets, and toggle-adjustable hems for versatile styling."
+        ),
+        "fabric_care": "100% Cotton Ripstop · Machine wash cold",
+        "fit_notes": "Relaxed parachute-inspired leg.",
+        "image_url": _unsplash("photo-1519457431-44ccd64a579b"),
+        "gallery_images": [
+            _unsplash("photo-1519457431-44ccd64a579b"),
+            _unsplash("photo-1503944583220-79d8926ad5e2"),
+        ],
+        "badge": "TRENDING",
+        "sizes": ["4-6Y", "6-8Y", "8-10Y", "10-12Y"],
+        "colors": [
+            ("Moss", "#5c644c", 11),
+            ("Sand", "#c8b89d", 7),
+        ],
+    },
+    {
+        "slug": "boxy-fleece-junior-hoodie",
+        "sku": "MDV-K-309",
+        "name": "Boxy Fleece Junior Hoodie",
+        "category": "Kids",
+        "price": 1299,
+        "original_price": 1599,
+        "short_description": "Heavyweight 300 GSM brushed organic fleece hoodie with drop shoulders.",
+        "description": (
+            "Ultra-plush everyday fleece sweatshirt cut in a modern boxy proportion with a "
+            "double-layered hood and kangaroo pocket."
+        ),
+        "fabric_care": "100% Organic Brushed Cotton · Machine wash cold gentle",
+        "fit_notes": "Relaxed boxy cut.",
+        "image_url": _unsplash("photo-1556821840-3a63f95609a7"),
+        "gallery_images": [
+            _unsplash("photo-1556821840-3a63f95609a7"),
+            _unsplash("photo-1622290291468-a28f7a7dc6a8"),
+        ],
+        "badge": "TRENDING",
+        "sizes": ["4-6Y", "6-8Y", "8-10Y", "10-12Y"],
+        "colors": [
+            ("Warm Taupe", "#9e8f81", 10),
+            ("Charcoal", "#252528", 8),
+        ],
+    },
+    {
+        "slug": "slouchy-suede-shoulder-bag",
+        "sku": "MDV-A-407",
+        "name": "Slouchy Suede Shoulder Bag",
+        "category": "Accessories",
+        "price": 2799,
+        "original_price": 3399,
+        "short_description": "Soft hobo shoulder silhouette in velvety faux-suede with knotted strap.",
+        "description": (
+            "Tactile slouchy carryall crafted for effortless shoulder drape, finished with an "
+            "adjustable knotted rope-inspired strap, magnetic top snap, and cotton twill lining."
+        ),
+        "fabric_care": "Velvet Microfiber Suede · Brush gently with soft suede brush",
+        "fit_notes": "Dimensions: 34cm × 26cm × 11cm.",
+        "image_url": _unsplash("photo-1548036328-c9fa89d128fa"),
+        "gallery_images": [
+            _unsplash("photo-1548036328-c9fa89d128fa"),
+            _unsplash("photo-1566150905458-1bf1fc113f0d"),
+        ],
+        "badge": "TRENDING",
+        "sizes": ["One Size"],
+        "colors": [
+            ("Chestnut Suede", "#704229", 7),
+            ("Espresso", "#38251e", 6),
+        ],
+    },
+    {
+        "slug": "braided-leather-ballet-flats",
+        "sku": "MDV-A-408",
+        "name": "Braided Leather Ballet Flats",
+        "category": "Accessories",
+        "price": 2299,
+        "original_price": 2799,
+        "short_description": "Woven square-toe slip-on flats with cushioned memory-foam footbed.",
+        "description": (
+            "Artisanal hand-woven uppers meet modern square-toe proportions. Built with a flexible "
+            "non-slip outsole and breathable padded insole for all-day city walking."
+        ),
+        "fabric_care": "Woven Supple Faux-Leather · Wipe clean with dry cloth",
+        "fit_notes": "True to UK footwear sizing.",
+        "image_url": _unsplash("photo-1604671801908-6f0c6a092c05"),
+        "gallery_images": [
+            _unsplash("photo-1604671801908-6f0c6a092c05"),
+            _unsplash("photo-1543163521-1bf539c55dd2"),
+        ],
+        "badge": "TRENDING",
+        "sizes": ["UK 4", "UK 5", "UK 6", "UK 7"],
+        "colors": [
+            ("Burgundy", "#5b1f28", 6),
+            ("Noir", "#151517", 8),
+        ],
+    },
+    {
+        "slug": "sculptural-silver-hoop-set",
+        "sku": "MDV-A-409",
+        "name": "Sculptural Silver Hoop Set",
+        "category": "Accessories",
+        "price": 1199,
+        "original_price": 1499,
+        "short_description": "Oxidised silver-plated organic hoop earrings paired with stackable cuff rings.",
+        "description": (
+            "Maximalist yet featherlight statement jewelry trio cast in recycled brass with "
+            "hypoallergenic titanium posts and tactile brushed-silver finish."
+        ),
+        "fabric_care": "Recycled Brass with Silver Plating · Store in included anti-tarnish pouch",
+        "fit_notes": "Includes 1 pair of 28mm hoops and 2 adjustable open rings.",
+        "image_url": _unsplash("photo-1535632066927-ab7c9ab60908"),
+        "gallery_images": [
+            _unsplash("photo-1535632066927-ab7c9ab60908"),
+            _unsplash("photo-1599643478518-a784e5dc4c8f"),
+        ],
+        "badge": "TRENDING",
+        "sizes": ["One Size"],
+        "colors": [
+            ("Oxidised Silver", "#b8bcc2", 12),
+            ("Champagne Gold", "#cbb07a", 9),
+        ],
+    },
 ]
 
 
@@ -723,7 +1037,7 @@ def seed_db() -> None:
                         variant_stock = max(0, base_stock - 3)
                     else:
                         variant_stock = base_stock
-                    sku_variant = f"{item['sku']}-{size.replace('-', '')}-{color_name[:3].upper()}"
+                    sku_variant = f"{item['sku']}-{size.replace('-', '').replace(' ', '')}-{color_name[:3].upper()}"
                     db.execute(
                         """
                         INSERT INTO product_variants (

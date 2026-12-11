@@ -13,7 +13,11 @@ SIZE_ORDER = {
     "6-8Y": 7,
     "8-10Y": 8,
     "10-12Y": 9,
-    "One Size": 10,
+    "UK 4": 10,
+    "UK 5": 11,
+    "UK 6": 12,
+    "UK 7": 13,
+    "One Size": 14,
 }
 
 
@@ -65,6 +69,7 @@ def list_products(
 
     order_map = {
         "featured": "p.id ASC",
+        "trending": "CASE WHEN p.badge = 'TRENDING' THEN 0 ELSE 1 END ASC, p.id DESC",
         "price_asc": "p.price ASC, p.id ASC",
         "price_desc": "p.price DESC, p.id ASC",
         "newest": "p.id DESC",
