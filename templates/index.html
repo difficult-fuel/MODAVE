@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MODAVÉ — Wear Your Style. Define Your Identity.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <aside class="announcement-bar">
+    FREE EXPRESS SHIPPING ON ORDERS ABOVE ₹2,000 · WEAR YOUR STYLE. DEFINE YOUR IDENTITY.
+  </aside>
+
+  <header class="site-header">
+    <div class="header-top">
+      <button class="logo" id="logoBtn" type="button">MODAVÉ</button>
+      <div class="header-actions">
+        <button id="accountBtn" type="button" class="ghost-btn">Sign In</button>
+        <button id="wishBtn" type="button" class="ghost-btn">♡ Wishlist (0)</button>
+        <button id="ordersBtn" type="button" class="ghost-btn">Orders</button>
+        <button id="bagBtn" type="button" class="bag-trigger">Bag (0)</button>
+      </div>
+    </div>
+    <nav id="categoryNav" class="category-nav" aria-label="Product categories"></nav>
+  </header>
+
+  <!-- Storefront View -->
+  <div id="catalogView">
+    <section id="heroSection" class="hero">
+      <div class="hero-content">
+        <span class="eyebrow" id="heroEyebrow">CURATED SEASONAL EDIT</span>
+        <h1 id="heroHeadline">THE NEW STANDARD.</h1>
+        <p class="hero-tagline">Wear Your Style. Define Your Identity.</p>
+        <a class="primary-btn" href="#shopSection">EXPLORE COLLECTION</a>
+      </div>
+    </section>
+
+    <main id="shopSection" class="shop-container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">MODAVÉ CATALOGUE</span>
+          <h2 id="catalogHeading">NEW ARRIVALS</h2>
+        </div>
+        <span id="resultCount" class="result-count"></span>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search shirts, blazers, dresses, kids, accessories..."
+            aria-label="Search products"
+          >
+          <button id="clearSearchBtn" type="button" class="clear-search" hidden aria-label="Clear search">×</button>
+        </div>
+
+        <label class="stock-toggle">
+          <input id="inStockCheckbox" type="checkbox">
+          <span>In stock only</span>
+        </label>
+
+        <select id="sortSelect" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+
+      <div id="productsGrid" class="product-grid" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <!-- Individual Product Detail Page View (Module 3) -->
+  <section id="productDetailView" class="product-detail-page" hidden aria-live="polite"></section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <h3>ABOUT MODAVÉ</h3>
+        <p>
+          Contemporary B2C fashion house offering tailored wardrobe essentials for Men, Women, Kids,
+          and curated Accessories. Designed for timeless versatility.
+        </p>
+      </div>
+      <div>
+        <h3>COLLECTIONS</h3>
+        <div id="footerNav" class="footer-links"></div>
+      </div>
+      <div>
+        <h3>CUSTOMER CARE</h3>
+        <p>Pan-India Shipping · INR (₹)</p>
+        <p>Free shipping above ₹2,000</p>
+        <p>Support: concierge@modave.in</p>
+      </div>
+    </div>
+    <div class="footer-wordmark">MODAVÉ</div>
+    <p class="footer-tagline">Wear Your Style. Define Your Identity.</p>
+    <small class="footer-copy">© 2026 MODAVÉ Fashion Pvt. Ltd. All rights reserved.</small>
+  </footer>
+
+  <!-- Slide-over Shopping Bag Drawer (Module 4) -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true" aria-label="Shopping Bag">
+    <div class="drawer-head">
+      <h2>SHOPPING BAG</h2>
+      <button id="closeDrawerBtn" type="button" class="icon-close" aria-label="Close bag">×</button>
+    </div>
+    <div id="cartDrawerBody" class="drawer-body"></div>
+  </aside>
+
+  <!-- Reusable Dialog Modal (Auth, Profile, Wishlist, Checkout, Orders) -->
+  <dialog id="appModal" class="app-modal">
+    <div class="modal-head">
+      <h2 id="modalTitle"></h2>
+      <button id="closeModalBtn" type="button" class="icon-close" aria-label="Close dialog">×</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
