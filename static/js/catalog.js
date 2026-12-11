@@ -16,7 +16,8 @@ const HERO_META = {
   All: {
     eyebrow: "CURATED SEASONAL EDIT",
     headline: "THE NEW STANDARD.",
-    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=80",
   },
   Men: {
     eyebrow: "MENSWEAR ATELIER",
@@ -26,19 +27,48 @@ const HERO_META = {
   Women: {
     eyebrow: "WOMENSWEAR COLLECTION",
     headline: "A NEW EXPRESSION.",
-    image: "https://images.unsplash.com/photo-1548624149-f9b1859aa3ea?auto=format&fit=crop&w=1400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=80",
   },
   Kids: {
     eyebrow: "JUNIOR WARDROBE",
     headline: "LITTLE ADVENTURES.",
-    image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=1400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=1400&q=80",
   },
   Accessories: {
     eyebrow: "OBJECTS & LEATHER",
     headline: "THE FINISHING TOUCH.",
-    image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1400&q=80",
   },
 };
+
+const COLLECTION_TILES = [
+  {
+    cat: "Men",
+    subtitle: "Tailored & Relaxed",
+    image: "/static/images/limited-bomber-jacket.webp",
+  },
+  {
+    cat: "Women",
+    subtitle: "Fluid Silhouettes",
+    image:
+      "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    cat: "Kids",
+    subtitle: "Organic Playwear",
+    image:
+      "https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=900&q=80",
+  },
+  {
+    cat: "Accessories",
+    subtitle: "Leather & Eyewear",
+    image:
+      "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=900&q=80",
+  },
+];
 
 export function renderNavigation(onSelectCategory) {
   const nav = document.getElementById("categoryNav");
@@ -48,7 +78,7 @@ export function renderNavigation(onSelectCategory) {
     const label = cat === "All" ? "New In" : cat;
     const count = state.counts[cat] ?? "";
     const active = state.category === cat ? "active" : "";
-    return `<button type="button" class="${active}" data-cat="${cat}">${label} (${count})</button>`;
+    return `<button type="button" class="${active}" data-cat="${cat}">${label}<span class="nav-count">${count}</span></button>`;
   }).join("");
 
   foot.innerHTML = CATEGORIES.slice(1)
@@ -61,6 +91,40 @@ export function renderNavigation(onSelectCategory) {
   foot.querySelectorAll("[data-cat]").forEach((btn) =>
     btn.addEventListener("click", () => onSelectCategory(btn.dataset.cat))
   );
+
+  renderCollectionStrip(onSelectCategory);
+}
+
+function renderCollectionStrip(onSelectCategory) {
+  const strip = document.getElementById("collectionStrip");
+  const grid = document.getElementById("collectionStripGrid");
+  const showStrip = state.category === "All" && !state.search.trim();
+  strip.hidden = !showStrip;
+  if (!showStrip) return;
+
+  grid.innerHTML = COLLECTION_TILES.map((tile) => {
+    const count = state.counts[tile.cat] ?? 6;
+    return `
+      <button type="button" class="strip-card" data-strip-cat="${tile.cat}">
+        <img src="${escapeHtml(tile.image)}" alt="${escapeHtml(tile.cat)} Collection" loading="lazy">
+        <div class="strip-overlay">
+          <span>${escapeHtml(tile.subtitle)} · ${count} Pieces</span>
+          <strong>${escapeHtml(tile.cat)}</strong>
+        </div>
+      </button>
+    `;
+  }).join("");
+
+  grid.querySelectorAll("img").forEach((img) => {
+    img.addEventListener("error", () => handleImageError(img));
+  });
+
+  grid.querySelectorAll("[data-strip-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      onSelectCategory(btn.dataset.stripCat);
+      document.getElementById("shopSection").scrollIntoView({ behavior: "smooth" });
+    });
+  });
 }
 
 export function updateHeroAndHeading() {
@@ -68,10 +132,10 @@ export function updateHeroAndHeading() {
   document.getElementById("heroEyebrow").textContent = meta.eyebrow;
   document.getElementById("heroHeadline").textContent = meta.headline;
   document.getElementById("catalogHeading").textContent =
-    state.category === "All" ? "NEW ARRIVALS" : `${state.category.toUpperCase()} COLLECTION`;
+    state.category === "All" ? "CURATED ARCHIVE" : `${state.category.toUpperCase()} COLLECTION`;
 
   const hero = document.getElementById("heroSection");
-  hero.style.backgroundImage = `linear-gradient(90deg, rgba(16,16,16,0.92), rgba(16,16,16,0.28)), url('${meta.image}')`;
+  hero.style.backgroundImage = `linear-gradient(90deg, rgba(13,13,15,0.92), rgba(13,13,15,0.28)), url('${meta.image}')`;
 }
 
 export async function loadProducts(onOpenProduct) {
@@ -117,12 +181,26 @@ export function renderProducts(onOpenProduct) {
       const originalHtml = p.original_price
         ? `<span class="price-original">${money(p.original_price)}</span>`
         : "";
+      const secondaryImg =
+        p.gallery_images && p.gallery_images.length > 1 ? p.gallery_images[1] : null;
+      const secondaryHtml = secondaryImg
+        ? `<img class="img-secondary" src="${escapeHtml(secondaryImg)}" alt="${escapeHtml(p.name)} alternate view" loading="lazy">`
+        : "";
+      const swatchesHtml = (p.colors || [])
+        .slice(0, 4)
+        .map(
+          (c) =>
+            `<span class="card-swatch-dot" title="${escapeHtml(c.name)}" style="background:${escapeHtml(c.hex)}"></span>`
+        )
+        .join("");
 
       return `
         <article class="product-card" data-slug="${escapeHtml(p.slug)}">
           <div class="product-media" data-open-product="${escapeHtml(p.slug)}">
-            <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy">
+            <img class="img-primary" src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy">
+            ${secondaryHtml}
             ${badgeHtml}
+            <div class="quick-explore">Explore Piece</div>
           </div>
           <button
             type="button"
@@ -130,16 +208,19 @@ export function renderProducts(onOpenProduct) {
             data-toggle-wish="${p.id}"
             aria-label="Toggle wishlist for ${escapeHtml(p.name)}"
           >${wished ? "♥" : "♡"}</button>
-          <div class="product-info">
-            <span class="product-cat">${escapeHtml(p.category)} · ${p.available_colors} colour${p.available_colors === 1 ? "" : "s"}</span>
-            <h3 class="product-title">${escapeHtml(p.name)}</h3>
-            <p class="product-desc">${escapeHtml(p.short_description)}</p>
-            <div class="price-row">
-              <span class="price-current">${money(p.price)}</span>
-              ${originalHtml}
+          <div class="product-info" data-open-product="${escapeHtml(p.slug)}">
+            <div class="card-meta-row">
+              <span class="product-cat">${escapeHtml(p.category)}</span>
+              <span class="card-swatches">${swatchesHtml}</span>
             </div>
-            <span class="stock-pill ${stockClass}">${escapeHtml(p.stock_status)}</span>
-            <button type="button" class="primary-btn" data-open-product="${escapeHtml(p.slug)}">VIEW PRODUCT</button>
+            <h3 class="product-title">${escapeHtml(p.name)}</h3>
+            <div class="card-bottom-row">
+              <div class="price-row">
+                <span class="price-current">${money(p.price)}</span>
+                ${originalHtml}
+              </div>
+              <span class="stock-dot-label ${stockClass}">● ${escapeHtml(p.stock_status)}</span>
+            </div>
           </div>
         </article>
       `;

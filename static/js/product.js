@@ -13,6 +13,7 @@ import {
 let selectedColor = null;
 let selectedSize = null;
 let selectedQty = 1;
+let activeImageIndex = 0;
 
 export async function showProductDetail(identifier, { pushHistory = true, onBack = null } = {}) {
   try {
@@ -20,11 +21,11 @@ export async function showProductDetail(identifier, { pushHistory = true, onBack
     const product = data.product;
     state.activeProduct = product;
 
-    // Default to first in-stock colour if available, leave size explicit for intentional selection
     const firstInStockColor = product.colors.find((c) => c.has_stock);
     selectedColor = firstInStockColor ? firstInStockColor.name : product.colors[0]?.name || null;
     selectedSize = null;
     selectedQty = 1;
+    activeImageIndex = 0;
 
     if (pushHistory) {
       window.history.pushState({ productSlug: product.slug }, "", `/product/${product.slug}`);
@@ -71,6 +72,11 @@ function renderProductDetailView(onBack) {
   const activeVariant = getSelectedVariant(product);
   const inBag = activeVariant ? getInBagQuantity(activeVariant.id) : 0;
   const maxAddable = activeVariant ? Math.max(0, activeVariant.stock - inBag) : 0;
+  const gallery =
+    product.gallery_images && product.gallery_images.length
+      ? product.gallery_images
+      : [product.image_url];
+  const mainImage = gallery[activeImageIndex] || product.image_url;
 
   if (activeVariant && selectedQty > Math.max(1, maxAddable)) {
     selectedQty = Math.max(1, maxAddable);
@@ -97,6 +103,26 @@ function renderProductDetailView(onBack) {
   const originalHtml = product.original_price
     ? `<span class="price-original" style="font-size:17px">${money(product.original_price)}</span>`
     : "";
+
+  const thumbsHtml =
+    gallery.length > 1
+      ? `<div class="detail-thumbs">
+          ${gallery
+            .map(
+              (url, idx) => `
+              <button
+                type="button"
+                class="thumb-btn ${idx === activeImageIndex ? "active" : ""}"
+                data-thumb-idx="${idx}"
+                aria-label="View angle ${idx + 1}"
+              >
+                <img src="${escapeHtml(url)}" alt="${escapeHtml(product.name)} view ${idx + 1}">
+              </button>
+            `
+            )
+            .join("")}
+        </div>`
+      : "";
 
   const colorsHtml = product.colors
     .map((c) => {
@@ -144,8 +170,11 @@ function renderProductDetailView(onBack) {
     </div>
 
     <div class="detail-layout">
-      <div class="detail-gallery">
-        <img src="${escapeHtml(product.image_url)}" alt="${escapeHtml(product.name)}">
+      <div class="detail-gallery-wrap">
+        <div class="detail-gallery">
+          <img id="detailMainImage" src="${escapeHtml(mainImage)}" alt="${escapeHtml(product.name)}">
+        </div>
+        ${thumbsHtml}
       </div>
 
       <div class="detail-panel">
@@ -156,7 +185,7 @@ function renderProductDetailView(onBack) {
           ${originalHtml}
           <span style="color:var(--ink-muted);font-size:12px;">MRP incl. of all taxes</span>
         </div>
-        <p style="color:var(--ink-muted);margin:10px 0 16px;">${escapeHtml(product.short_description)}</p>
+        <p style="color:var(--ink-muted);margin:10px 0 14px;">${escapeHtml(product.short_description)}</p>
         <span class="stock-pill ${stockClass}" id="variantStockNote">${escapeHtml(stockNote)}</span>
 
         <div class="variant-group">
@@ -216,7 +245,16 @@ function renderProductDetailView(onBack) {
     </div>
   `;
 
-  view.querySelector("img").addEventListener("error", (e) => handleImageError(e.target));
+  view.querySelectorAll("img").forEach((img) => {
+    img.addEventListener("error", () => handleImageError(img));
+  });
+
+  view.querySelectorAll("[data-thumb-idx]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeImageIndex = Number(btn.dataset.thumbIdx);
+      renderProductDetailView(onBack);
+    });
+  });
 
   view.querySelector("#backToCatalogBtn").addEventListener("click", () => {
     hideProductDetail({ pushHistory: true });
@@ -226,7 +264,6 @@ function renderProductDetailView(onBack) {
   view.querySelectorAll("[data-select-color]").forEach((btn) => {
     btn.addEventListener("click", () => {
       selectedColor = btn.dataset.selectColor;
-      // Clear selected size if that size is out of stock in the newly selected colour
       if (selectedSize) {
         const match = product.variants.find(
           (v) => v.color === selectedColor && v.size === selectedSize && v.stock > 0

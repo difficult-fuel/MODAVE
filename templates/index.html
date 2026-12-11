@@ -6,25 +6,25 @@
   <title>MODAVÉ — Wear Your Style. Define Your Identity.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
   <aside class="announcement-bar">
-    FREE EXPRESS SHIPPING ON ORDERS ABOVE ₹2,000 · WEAR YOUR STYLE. DEFINE YOUR IDENTITY.
+    COMPLIMENTARY EXPRESS SHIPPING ABOVE ₹2,000 · NEW SEASON ARCHIVE LIVE
   </aside>
 
   <header class="site-header">
-    <div class="header-top">
+    <div class="header-inner">
       <button class="logo" id="logoBtn" type="button">MODAVÉ</button>
+      <nav id="categoryNav" class="category-nav" aria-label="Product categories"></nav>
       <div class="header-actions">
-        <button id="accountBtn" type="button" class="ghost-btn">Sign In</button>
-        <button id="wishBtn" type="button" class="ghost-btn">♡ Wishlist (0)</button>
-        <button id="ordersBtn" type="button" class="ghost-btn">Orders</button>
+        <button id="accountBtn" type="button" class="nav-action-btn">Sign In</button>
+        <button id="wishBtn" type="button" class="nav-action-btn">♡ Wishlist (0)</button>
+        <button id="ordersBtn" type="button" class="nav-action-btn">Orders</button>
         <button id="bagBtn" type="button" class="bag-trigger">Bag (0)</button>
       </div>
     </div>
-    <nav id="categoryNav" class="category-nav" aria-label="Product categories"></nav>
   </header>
 
   <!-- Storefront View -->
@@ -34,8 +34,16 @@
         <span class="eyebrow" id="heroEyebrow">CURATED SEASONAL EDIT</span>
         <h1 id="heroHeadline">THE NEW STANDARD.</h1>
         <p class="hero-tagline">Wear Your Style. Define Your Identity.</p>
-        <a class="primary-btn" href="#shopSection">EXPLORE COLLECTION</a>
+        <div class="hero-cta-group">
+          <a class="primary-btn" href="#shopSection">Explore Collection</a>
+          <span class="hero-meta-note">Men · Women · Kids · Accessories</span>
+        </div>
       </div>
+    </section>
+
+    <!-- Editorial Category Strip (shown on New In) -->
+    <section id="collectionStrip" class="collection-strip" aria-label="Featured collections">
+      <div class="strip-grid" id="collectionStripGrid"></div>
     </section>
 
     <main id="shopSection" class="shop-container">
@@ -52,7 +60,7 @@
           <input
             id="searchInput"
             type="search"
-            placeholder="Search shirts, blazers, dresses, kids, accessories..."
+            placeholder="Search tailored shirts, blazers, dresses, kids, leather goods..."
             aria-label="Search products"
           >
           <button id="clearSearchBtn" type="button" class="clear-search" hidden aria-label="Clear search">×</button>
@@ -84,7 +92,7 @@
         <h3>ABOUT MODAVÉ</h3>
         <p>
           Contemporary B2C fashion house offering tailored wardrobe essentials for Men, Women, Kids,
-          and curated Accessories. Designed for timeless versatility.
+          and curated Accessories. Crafted for timeless versatility.
         </p>
       </div>
       <div>
@@ -92,10 +100,10 @@
         <div id="footerNav" class="footer-links"></div>
       </div>
       <div>
-        <h3>CUSTOMER CARE</h3>
+        <h3>CLIENT CONCIERGE</h3>
         <p>Pan-India Shipping · INR (₹)</p>
-        <p>Free shipping above ₹2,000</p>
-        <p>Support: concierge@modave.in</p>
+        <p>Complimentary express shipping above ₹2,000</p>
+        <p>concierge@modave.in</p>
       </div>
     </div>
     <div class="footer-wordmark">MODAVÉ</div>

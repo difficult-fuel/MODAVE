@@ -1,3 +1,4 @@
+import json
 from typing import Any, Dict, List, Optional
 from backend.db import get_db
 
@@ -24,13 +25,24 @@ def _stock_status(total_stock: int) -> str:
     return "In Stock"
 
 
+def _parse_gallery(raw: Optional[str], fallback_url: str) -> List[str]:
+    if raw:
+        try:
+            parsed = json.loads(raw)
+            if isinstance(parsed, list) and parsed:
+                return [str(u) for u in parsed if u]
+        except (TypeError, ValueError):
+            pass
+    return [fallback_url]
+
+
 def list_products(
     category: Optional[str] = None,
     query: Optional[str] = None,
     sort: str = "featured",
     in_stock_only: bool = False,
 ) -> List[Dict[str, Any]]:
-    """Return filtered and sorted catalog products with aggregated stock metadata."""
+    """Return filtered and sorted catalog products with aggregated stock and swatch metadata."""
     db = get_db()
     conditions = ["p.is_active = 1"]
     params: List[Any] = []
@@ -62,7 +74,7 @@ def list_products(
     sql = f"""
         SELECT
             p.id, p.slug, p.sku, p.name, p.category, p.price, p.original_price,
-            p.short_description, p.image_url, p.badge,
+            p.short_description, p.image_url, p.gallery_images, p.badge,
             COALESCE(SUM(v.stock), 0) AS total_stock,
             COUNT(DISTINCT CASE WHEN v.stock > 0 THEN v.color END) AS available_colors
         FROM products p
@@ -73,6 +85,16 @@ def list_products(
         ORDER BY {order_by}
     """
     rows = db.execute(sql, params).fetchall()
+
+    color_rows = db.execute(
+        "SELECT DISTINCT product_id, color, color_hex FROM product_variants ORDER BY id ASC"
+    ).fetchall()
+    colors_by_product: Dict[int, List[Dict[str, str]]] = {}
+    for cr in color_rows:
+        colors_by_product.setdefault(cr["product_id"], []).append(
+            {"name": cr["color"], "hex": cr["color_hex"]}
+        )
+
     return [
         {
             "id": row["id"],
@@ -84,9 +106,11 @@ def list_products(
             "original_price": row["original_price"],
             "short_description": row["short_description"],
             "image_url": row["image_url"],
+            "gallery_images": _parse_gallery(row["gallery_images"], row["image_url"]),
             "badge": row["badge"],
             "total_stock": row["total_stock"],
             "available_colors": row["available_colors"],
+            "colors": colors_by_product.get(row["id"], []),
             "stock_status": _stock_status(row["total_stock"]),
         }
         for row in rows
@@ -176,6 +200,7 @@ def get_product_detail(identifier: str) -> Optional[Dict[str, Any]]:
         "fabric_care": product["fabric_care"],
         "fit_notes": product["fit_notes"],
         "image_url": product["image_url"],
+        "gallery_images": _parse_gallery(product["gallery_images"], product["image_url"]),
         "badge": product["badge"],
         "total_stock": total_stock,
         "stock_status": _stock_status(total_stock),

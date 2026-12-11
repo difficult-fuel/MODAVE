@@ -65,14 +65,18 @@ function wireEvents() {
     state.search = searchInput.value;
     clearBtn.hidden = !searchInput.value;
     clearTimeout(searchDebounce);
-    searchDebounce = setTimeout(() => loadProducts(openProduct), 180);
+    searchDebounce = setTimeout(async () => {
+      await loadProducts(openProduct);
+      renderNavigation(selectCategory);
+    }, 180);
   });
 
-  clearBtn.addEventListener("click", () => {
+  clearBtn.addEventListener("click", async () => {
     searchInput.value = "";
     state.search = "";
     clearBtn.hidden = true;
-    loadProducts(openProduct);
+    await loadProducts(openProduct);
+    renderNavigation(selectCategory);
   });
 
   document.getElementById("sortSelect").addEventListener("change", (e) => {

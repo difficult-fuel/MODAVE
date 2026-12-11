@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS products (
     fabric_care TEXT NOT NULL,
     fit_notes TEXT NOT NULL,
     image_url TEXT NOT NULL,
+    gallery_images TEXT NOT NULL DEFAULT '[]',
     badge TEXT NOT NULL DEFAULT '',
     is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
     created_at TEXT NOT NULL DEFAULT (datetime('now'))

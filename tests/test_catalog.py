@@ -2,12 +2,12 @@ def test_catalog_categories_search_sort_and_variants(client):
     res = client.get("/api/products")
     assert res.status_code == 200
     payload = res.get_json()
-    assert len(payload["products"]) == 12
+    assert len(payload["products"]) == 24
     assert set(payload["counts"].keys()) == {"All", "Men", "Women", "Kids", "Accessories"}
 
     # Category filter
     women = client.get("/api/products?category=Women").get_json()["products"]
-    assert len(women) == 3
+    assert len(women) == 6
     assert all(p["category"] == "Women" for p in women)
 
     # Search
@@ -19,9 +19,10 @@ def test_catalog_categories_search_sort_and_variants(client):
     prices = [p["price"] for p in sorted_low]
     assert prices == sorted(prices)
 
-    # Detail & variant availability (including explicit 0-stock Beige tote)
+    # Detail, gallery images & variant availability (including explicit 0-stock Beige tote)
     tote = client.get("/api/products/structured-leather-tote").get_json()["product"]
     assert tote["sizes"] == ["One Size"]
+    assert len(tote["gallery_images"]) >= 2
     beige_variant = next(v for v in tote["variants"] if v["color"] == "Beige")
     assert beige_variant["stock"] == 0
 
