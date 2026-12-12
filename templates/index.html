@@ -6,12 +6,12 @@
   <title>MODAVÉ — Wear Your Style. Define Your Identity.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
   <aside class="announcement-bar">
-    COMPLIMENTARY EXPRESS SHIPPING ABOVE ₹2,000 · NEW SEASON ARCHIVE LIVE
+    COMPLIMENTARY EXPRESS SHIPPING ABOVE ₹2,000 · PAN-INDIA ATELIER DISPATCH
   </aside>
 
   <header class="site-header">
@@ -19,9 +19,9 @@
       <button class="logo" id="logoBtn" type="button">MODAVÉ</button>
       <nav id="categoryNav" class="category-nav" aria-label="Product categories"></nav>
       <div class="header-actions">
-        <button id="accountBtn" type="button" class="nav-action-btn">Sign In</button>
-        <button id="wishBtn" type="button" class="nav-action-btn">♡ Wishlist (0)</button>
-        <button id="ordersBtn" type="button" class="nav-action-btn">Orders</button>
+        <button id="accountBtn" type="button" class="nav-link-btn">Sign In</button>
+        <button id="wishBtn" type="button" class="nav-link-btn">♡ Wishlist (0)</button>
+        <button id="ordersBtn" type="button" class="nav-link-btn">Orders</button>
         <button id="bagBtn" type="button" class="bag-trigger">Bag (0)</button>
       </div>
     </div>
@@ -30,27 +30,56 @@
   <!-- Storefront View -->
   <div id="catalogView">
     <section id="heroSection" class="hero">
+      <div class="hero-scrim"></div>
       <div class="hero-content">
         <span class="eyebrow" id="heroEyebrow">CURATED SEASONAL EDIT</span>
         <h1 id="heroHeadline">THE NEW STANDARD.</h1>
         <p class="hero-tagline">Wear Your Style. Define Your Identity.</p>
         <div class="hero-cta-group">
           <a class="primary-btn" href="#shopSection">Explore Collection</a>
-          <span class="hero-meta-note">Men · Women · Kids · Accessories</span>
+          <button type="button" class="secondary-btn hero-trending-btn" id="heroTrendingBtn">Trending Edit</button>
         </div>
       </div>
     </section>
 
     <!-- Editorial Category Strip (shown on New In) -->
     <section id="collectionStrip" class="collection-strip" aria-label="Featured collections">
+      <div class="strip-header">
+        <span class="eyebrow">DEPARTMENTS</span>
+        <h2>CURATED COLLECTIONS</h2>
+      </div>
       <div class="strip-grid" id="collectionStripGrid"></div>
+
+      <div class="atelier-pillars" aria-label="Brand standards">
+        <div class="pillar-item">
+          <span class="pillar-num">01</span>
+          <div>
+            <strong>Architectural Tailoring</strong>
+            <p>Disciplined silhouettes crafted for effortless versatility.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num">02</span>
+          <div>
+            <strong>Tactile Natural Fibres</strong>
+            <p>European flax linen, merino wool, and organic combed cotton.</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num">03</span>
+          <div>
+            <strong>Pan-India Dispatch</strong>
+            <p>Complimentary express delivery on orders above ₹2,000.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <main id="shopSection" class="shop-container">
       <div class="section-header">
         <div>
-          <span class="eyebrow">MODAVÉ CATALOGUE</span>
-          <h2 id="catalogHeading">NEW ARRIVALS</h2>
+          <span class="eyebrow">MODAVÉ ARCHIVE</span>
+          <h2 id="catalogHeading">CURATED ARCHIVE</h2>
         </div>
         <span id="resultCount" class="result-count"></span>
       </div>
@@ -60,24 +89,26 @@
           <input
             id="searchInput"
             type="search"
-            placeholder="Search tailored shirts, blazers, dresses, kids, leather goods..."
+            placeholder="Search shirts, outerwear, dresses, kids, leather goods..."
             aria-label="Search products"
           >
           <button id="clearSearchBtn" type="button" class="clear-search" hidden aria-label="Clear search">×</button>
         </div>
 
-        <label class="stock-toggle">
-          <input id="inStockCheckbox" type="checkbox">
-          <span>In stock only</span>
-        </label>
+        <div class="toolbar-controls">
+          <label class="stock-toggle">
+            <input id="inStockCheckbox" type="checkbox">
+            <span>In stock only</span>
+          </label>
 
-        <select id="sortSelect" aria-label="Sort products">
-          <option value="featured">Featured</option>
-          <option value="trending">Trending Now</option>
-          <option value="price_asc">Price: Low to High</option>
-          <option value="price_desc">Price: High to Low</option>
-          <option value="newest">Newest</option>
-        </select>
+          <select id="sortSelect" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="trending">Sort: Trending Now</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="newest">Sort: Newest</option>
+          </select>
+        </div>
       </div>
 
       <div id="productsGrid" class="product-grid" aria-live="polite"></div>
@@ -90,10 +121,10 @@
   <footer class="site-footer">
     <div class="footer-grid">
       <div>
-        <h3>ABOUT MODAVÉ</h3>
+        <h3>MODAVÉ ATELIER</h3>
         <p>
-          Contemporary B2C fashion house offering tailored wardrobe essentials for Men, Women, Kids,
-          and curated Accessories. Crafted for timeless versatility.
+          Contemporary B2C fashion house offering disciplined wardrobe essentials for Men, Women,
+          Kids, and curated Accessories. Designed for enduring form and quiet confidence.
         </p>
       </div>
       <div>

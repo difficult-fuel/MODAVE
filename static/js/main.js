@@ -40,6 +40,13 @@ function openProduct(slug) {
 function wireEvents() {
   document.getElementById("logoBtn").addEventListener("click", () => selectCategory("All"));
 
+  document.getElementById("heroTrendingBtn").addEventListener("click", async () => {
+    state.sort = "trending";
+    document.getElementById("sortSelect").value = "trending";
+    await loadProducts(openProduct);
+    document.getElementById("shopSection").scrollIntoView({ behavior: "smooth" });
+  });
+
   document.getElementById("accountBtn").addEventListener("click", () => {
     if (state.user) {
       openProfileModal("profile", { onOpenOrders: openOrderHistoryModal });

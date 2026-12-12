@@ -135,7 +135,7 @@ export function updateHeroAndHeading() {
     state.category === "All" ? "CURATED ARCHIVE" : `${state.category.toUpperCase()} COLLECTION`;
 
   const hero = document.getElementById("heroSection");
-  hero.style.backgroundImage = `linear-gradient(90deg, rgba(13,13,15,0.92), rgba(13,13,15,0.28)), url('${meta.image}')`;
+  hero.style.backgroundImage = `url('${meta.image}')`;
 }
 
 export async function loadProducts(onOpenProduct) {
@@ -200,7 +200,7 @@ export function renderProducts(onOpenProduct) {
             <img class="img-primary" src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy">
             ${secondaryHtml}
             ${badgeHtml}
-            <div class="quick-explore">Explore Piece</div>
+            <div class="quick-explore">View Piece</div>
           </div>
           <button
             type="button"
