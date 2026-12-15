@@ -3,6 +3,7 @@ def test_catalog_categories_search_sort_and_variants(client):
     assert res.status_code == 200
     payload = res.get_json()
     assert len(payload["products"]) == 36
+    assert len(payload["products"][0]["variants"]) > 0
     assert set(payload["counts"].keys()) == {"All", "Men", "Women", "Kids", "Accessories"}
 
     # Category filter

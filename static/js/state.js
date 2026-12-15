@@ -68,7 +68,7 @@ export function updateHeaderBadges() {
   const wishBtn = document.getElementById("wishBtn");
   const accountBtn = document.getElementById("accountBtn");
 
-  bagBtn.textContent = `Bag (${state.cart.item_count || 0})`;
+  bagBtn.textContent = `Cart (${state.cart.item_count || 0})`;
   wishBtn.textContent = `♡ Wishlist (${state.wishlistIds.length || 0})`;
 
   if (state.user) {

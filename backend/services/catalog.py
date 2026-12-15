@@ -91,14 +91,32 @@ def list_products(
     """
     rows = db.execute(sql, params).fetchall()
 
-    color_rows = db.execute(
-        "SELECT DISTINCT product_id, color, color_hex FROM product_variants ORDER BY id ASC"
+    variant_rows = db.execute(
+        "SELECT id, product_id, size, color, color_hex, stock FROM product_variants ORDER BY id ASC"
     ).fetchall()
     colors_by_product: Dict[int, List[Dict[str, str]]] = {}
-    for cr in color_rows:
-        colors_by_product.setdefault(cr["product_id"], []).append(
-            {"name": cr["color"], "hex": cr["color_hex"]}
+    seen_colors_by_product: Dict[int, set] = {}
+    variants_by_product: Dict[int, List[Dict[str, Any]]] = {}
+    for vr in variant_rows:
+        pid = vr["product_id"]
+        seen = seen_colors_by_product.setdefault(pid, set())
+        if vr["color"] not in seen:
+            seen.add(vr["color"])
+            colors_by_product.setdefault(pid, []).append(
+                {"name": vr["color"], "hex": vr["color_hex"]}
+            )
+        variants_by_product.setdefault(pid, []).append(
+            {
+                "id": vr["id"],
+                "size": vr["size"],
+                "color": vr["color"],
+                "color_hex": vr["color_hex"],
+                "stock": vr["stock"],
+            }
         )
+
+    for pid, vlist in variants_by_product.items():
+        vlist.sort(key=lambda v: (SIZE_ORDER.get(v["size"], 99), v["color"]))
 
     return [
         {
@@ -116,6 +134,7 @@ def list_products(
             "total_stock": row["total_stock"],
             "available_colors": row["available_colors"],
             "colors": colors_by_product.get(row["id"], []),
+            "variants": variants_by_product.get(row["id"], []),
             "stock_status": _stock_status(row["total_stock"]),
         }
         for row in rows

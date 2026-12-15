@@ -11,6 +11,8 @@ import {
   updateHeaderBadges,
 } from "./state.js";
 
+let checkoutHandler = null;
+
 export async function refreshCart() {
   const data = await apiFetch("/api/cart");
   state.cart = data;
@@ -18,19 +20,45 @@ export async function refreshCart() {
   renderCartDrawer();
 }
 
+export async function addVariantToCart(variantId, quantity = 1, label = "", { openCart = true } = {}) {
+  const updatedCart = await apiFetch("/api/cart/items", {
+    method: "POST",
+    body: {
+      variant_id: variantId,
+      quantity,
+    },
+  });
+  state.cart = updatedCart;
+  updateHeaderBadges();
+  renderCartDrawer();
+  document.dispatchEvent(new CustomEvent("modave:cart-updated"));
+  showToast(label ? `${label} added to cart.` : "Added to cart.");
+  if (openCart) {
+    openDrawer();
+  }
+  return updatedCart;
+}
+
 export function openCartDrawer(onProceedCheckout) {
-  renderCartDrawer(onProceedCheckout);
+  if (typeof onProceedCheckout === "function") {
+    checkoutHandler = onProceedCheckout;
+  }
+  renderCartDrawer(checkoutHandler);
   openDrawer();
 }
 
 export function renderCartDrawer(onProceedCheckout = null) {
+  if (typeof onProceedCheckout === "function") {
+    checkoutHandler = onProceedCheckout;
+  }
+  const activeCheckoutHandler = checkoutHandler;
   const body = document.getElementById("cartDrawerBody");
   const cart = state.cart;
 
   if (!cart.items || cart.items.length === 0) {
     body.innerHTML = `
       <div style="text-align:center;padding:48px 12px;">
-        <p style="color:var(--ink-muted);margin-bottom:18px;">Your shopping bag is currently empty.</p>
+        <p style="color:var(--ink-muted);margin-bottom:18px;">Your shopping cart is currently empty.</p>
         <button type="button" class="primary-btn" id="continueShoppingBtn">Explore Collection</button>
       </div>
     `;
@@ -117,7 +145,7 @@ export function renderCartDrawer(onProceedCheckout = null) {
         });
         state.cart = updated;
         updateHeaderBadges();
-        renderCartDrawer(onProceedCheckout);
+        renderCartDrawer(activeCheckoutHandler);
       } catch (err) {
         showToast(err.message, true);
       }
@@ -131,8 +159,8 @@ export function renderCartDrawer(onProceedCheckout = null) {
         const updated = await apiFetch(`/api/cart/items/${id}`, { method: "DELETE" });
         state.cart = updated;
         updateHeaderBadges();
-        renderCartDrawer(onProceedCheckout);
-        showToast("Item removed from bag.");
+        renderCartDrawer(activeCheckoutHandler);
+        showToast("Item removed from cart.");
       } catch (err) {
         showToast(err.message, true);
       }
@@ -142,8 +170,8 @@ export function renderCartDrawer(onProceedCheckout = null) {
   body.querySelector("#drawerCheckoutBtn").addEventListener("click", () => {
     closeDrawer();
     const launchCheckout = () => {
-      if (typeof onProceedCheckout === "function") {
-        onProceedCheckout();
+      if (typeof activeCheckoutHandler === "function") {
+        activeCheckoutHandler();
       } else {
         document.dispatchEvent(new CustomEvent("modave:open-checkout"));
       }

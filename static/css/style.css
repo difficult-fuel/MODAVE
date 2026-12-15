@@ -563,33 +563,62 @@ input:focus, select:focus, textarea:focus {
   transform: scale(1.03);
 }
 
-.quick-explore {
+.quick-add-bar {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(16, 16, 16, 0.9);
+  z-index: 2;
+  background: rgba(16, 16, 16, 0.94);
   border-top: 1px solid var(--border);
-  color: var(--ivory);
-  text-align: center;
-  padding: 11px 12px;
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  padding: 10px 10px 11px;
   opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+  transform: translateY(6px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
 }
 
-.product-card:hover .quick-explore {
+.product-card:hover .quick-add-bar {
   opacity: 1;
   transform: translateY(0);
 }
 
-.quick-explore:hover {
+.quick-add-label {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 7px;
+  text-align: center;
+}
+
+.quick-size-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.quick-size-btn {
+  background: transparent;
+  color: var(--ivory);
+  border: 1px solid var(--border-strong);
+  padding: 4px 8px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.quick-size-btn:hover:not(:disabled) {
   background: var(--ivory);
+  border-color: var(--ivory);
   color: var(--obsidian);
+}
+
+.quick-size-btn:disabled {
+  opacity: 0.28;
+  text-decoration: line-through;
 }
 
 .product-badge {
@@ -663,9 +692,37 @@ input:focus, select:focus, textarea:focus {
 }
 
 .card-swatch-dot {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
+  padding: 0;
   border: 1px solid rgba(245, 242, 235, 0.32);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.card-swatch-dot.active {
+  border-color: var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.card-add-btn {
+  margin-top: 10px;
+  width: 100%;
+  background: transparent;
+  color: var(--ivory);
+  border: 1px solid var(--border-strong);
+  padding: 9px 12px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.card-add-btn:hover:not(:disabled) {
+  background: var(--ivory);
+  border-color: var(--ivory);
+  color: var(--obsidian);
 }
 
 .product-title {
@@ -1370,6 +1427,7 @@ input:focus, select:focus, textarea:focus {
   .product-grid {
     gap: 24px 12px;
   }
+  .quick-add-bar,
   .quick-explore {
     display: none;
   }

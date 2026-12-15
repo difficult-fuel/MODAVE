@@ -1,4 +1,5 @@
 import { apiFetch } from "./api.js";
+import { addVariantToCart } from "./cart.js";
 import {
   closeModal,
   escapeHtml,
@@ -9,6 +10,8 @@ import {
   state,
   updateHeaderBadges,
 } from "./state.js";
+
+const cardSelectedColor = {};
 
 const CATEGORIES = ["All", "Men", "Women", "Kids", "Accessories"];
 
@@ -186,21 +189,50 @@ export function renderProducts(onOpenProduct) {
       const secondaryHtml = secondaryImg
         ? `<img class="img-secondary" src="${escapeHtml(secondaryImg)}" alt="${escapeHtml(p.name)} alternate view" loading="lazy">`
         : "";
+
+      const variants = p.variants || [];
+      if (!cardSelectedColor[p.id]) {
+        const firstInStock = variants.find((v) => v.stock > 0);
+        cardSelectedColor[p.id] = firstInStock
+          ? firstInStock.color
+          : p.colors?.[0]?.name || "";
+      }
+      const activeColor = cardSelectedColor[p.id];
+      const colorVariants = variants.filter((v) => v.color === activeColor);
+      const defaultVariant =
+        colorVariants.find((v) => v.stock > 0) || variants.find((v) => v.stock > 0) || null;
+
       const swatchesHtml = (p.colors || [])
         .slice(0, 4)
-        .map(
-          (c) =>
-            `<span class="card-swatch-dot" title="${escapeHtml(c.name)}" style="background:${escapeHtml(c.hex)}"></span>`
-        )
+        .map((c) => {
+          const isActive = c.name === activeColor ? "active" : "";
+          return `<button type="button" class="card-swatch-dot ${isActive}" data-card-color="${escapeHtml(c.name)}" data-product-id="${p.id}" title="${escapeHtml(c.name)}" style="background:${escapeHtml(c.hex)}" aria-label="Select colour ${escapeHtml(c.name)}"></button>`;
+        })
         .join("");
 
+      const quickSizesHtml = colorVariants.length
+        ? colorVariants
+            .map(
+              (v) =>
+                `<button type="button" class="quick-size-btn" data-quick-add="${v.id}" data-quick-label="${escapeHtml(p.name)} (${escapeHtml(v.size)} / ${escapeHtml(v.color)})" ${v.stock <= 0 ? "disabled" : ""}>${escapeHtml(v.size)}</button>`
+            )
+            .join("")
+        : "";
+
       return `
-        <article class="product-card" data-slug="${escapeHtml(p.slug)}">
+        <article class="product-card" data-slug="${escapeHtml(p.slug)}" data-card-id="${p.id}">
           <div class="product-media" data-open-product="${escapeHtml(p.slug)}">
             <img class="img-primary" src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy">
             ${secondaryHtml}
             ${badgeHtml}
-            <div class="quick-explore">View Piece</div>
+            ${
+              quickSizesHtml
+                ? `<div class="quick-add-bar" data-stop-nav="1">
+                    <span class="quick-add-label">Quick Add · ${escapeHtml(activeColor)}</span>
+                    <div class="quick-size-list">${quickSizesHtml}</div>
+                  </div>`
+                : `<div class="quick-explore">View Piece</div>`
+            }
           </div>
           <button
             type="button"
@@ -208,19 +240,26 @@ export function renderProducts(onOpenProduct) {
             data-toggle-wish="${p.id}"
             aria-label="Toggle wishlist for ${escapeHtml(p.name)}"
           >${wished ? "♥" : "♡"}</button>
-          <div class="product-info" data-open-product="${escapeHtml(p.slug)}">
+          <div class="product-info">
             <div class="card-meta-row">
-              <span class="product-cat">${escapeHtml(p.category)}</span>
+              <span class="product-cat" data-open-product="${escapeHtml(p.slug)}">${escapeHtml(p.category)}</span>
               <span class="card-swatches">${swatchesHtml}</span>
             </div>
-            <h3 class="product-title">${escapeHtml(p.name)}</h3>
-            <div class="card-bottom-row">
+            <h3 class="product-title" data-open-product="${escapeHtml(p.slug)}">${escapeHtml(p.name)}</h3>
+            <div class="card-bottom-row" data-open-product="${escapeHtml(p.slug)}">
               <div class="price-row">
                 <span class="price-current">${money(p.price)}</span>
                 ${originalHtml}
               </div>
               <span class="stock-dot-label ${stockClass}">● ${escapeHtml(p.stock_status)}</span>
             </div>
+            <button
+              type="button"
+              class="card-add-btn"
+              data-card-add="${defaultVariant ? defaultVariant.id : ""}"
+              data-quick-label="${defaultVariant ? `${escapeHtml(p.name)} (${escapeHtml(defaultVariant.size)} / ${escapeHtml(defaultVariant.color)})` : ""}"
+              ${!defaultVariant ? "disabled" : ""}
+            >${defaultVariant ? "Add to Cart" : "Sold Out"}</button>
           </div>
         </article>
       `;
@@ -231,8 +270,38 @@ export function renderProducts(onOpenProduct) {
     img.addEventListener("error", () => handleImageError(img));
   });
 
+  grid.querySelectorAll("[data-stop-nav]").forEach((el) => {
+    el.addEventListener("click", (e) => e.stopPropagation());
+  });
+
   grid.querySelectorAll("[data-open-product]").forEach((el) => {
     el.addEventListener("click", () => onOpenProduct(el.dataset.openProduct));
+  });
+
+  grid.querySelectorAll("[data-card-color]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      cardSelectedColor[Number(btn.dataset.productId)] = btn.dataset.cardColor;
+      renderProducts(onOpenProduct);
+    });
+  });
+
+  grid.querySelectorAll("[data-quick-add], [data-card-add]").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const variantId = Number(btn.dataset.quickAdd || btn.dataset.cardAdd);
+      if (!variantId) return;
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      try {
+        await addVariantToCart(variantId, 1, btn.dataset.quickLabel || "");
+      } catch (err) {
+        showToast(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    });
   });
 
   grid.querySelectorAll("[data-toggle-wish]").forEach((btn) => {

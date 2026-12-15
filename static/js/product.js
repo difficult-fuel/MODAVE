@@ -1,13 +1,12 @@
 import { apiFetch } from "./api.js";
+import { addVariantToCart } from "./cart.js";
 import { toggleWishlist } from "./catalog.js";
 import {
   escapeHtml,
   handleImageError,
   money,
-  openDrawer,
   showToast,
   state,
-  updateHeaderBadges,
 } from "./state.js";
 
 let selectedColor = null;
@@ -89,7 +88,7 @@ function renderProductDetailView(onBack) {
       stockNote = `Out of stock in ${activeVariant.size} / ${activeVariant.color}`;
       stockClass = "out";
     } else if (maxAddable === 0) {
-      stockNote = `All ${activeVariant.stock} available unit(s) are already in your bag`;
+      stockNote = `All ${activeVariant.stock} available unit(s) are already in your cart`;
       stockClass = "low";
     } else if (activeVariant.stock <= 4) {
       stockNote = `Only ${activeVariant.stock} left in ${activeVariant.size} / ${activeVariant.color}`;
@@ -220,7 +219,7 @@ function renderProductDetailView(onBack) {
 
         <div class="detail-cta-row">
           <button type="button" class="primary-btn" id="addToBagBtn" ${activeVariant && maxAddable === 0 ? "disabled" : ""}>
-            ${activeVariant && maxAddable === 0 ? "BAG STOCK LIMIT REACHED" : "ADD TO BAG"}
+            ${activeVariant && maxAddable === 0 ? "CART STOCK LIMIT REACHED" : "ADD TO CART"}
           </button>
           <button type="button" class="secondary-btn" id="detailWishBtn">
             ${wished ? "♥ Saved in Wishlist" : "♡ Save to Wishlist"}
@@ -308,12 +307,12 @@ function renderProductDetailView(onBack) {
   view.querySelector("#addToBagBtn").addEventListener("click", async () => {
     const errBox = view.querySelector("#variantSelectionError");
     if (!selectedColor || !selectedSize) {
-      errBox.textContent = "Please select an available colour and size before adding to your bag.";
+      errBox.textContent = "Please select an available colour and size before adding to your cart.";
       errBox.hidden = false;
       return;
     }
     if (!canAdd) {
-      errBox.textContent = "This variant is unavailable or already at its stock limit in your bag.";
+      errBox.textContent = "This variant is unavailable or already at its stock limit in your cart.";
       errBox.hidden = false;
       return;
     }
@@ -321,18 +320,11 @@ function renderProductDetailView(onBack) {
     const addBtn = view.querySelector("#addToBagBtn");
     addBtn.disabled = true;
     try {
-      const updatedCart = await apiFetch("/api/cart/items", {
-        method: "POST",
-        body: {
-          variant_id: activeVariant.id,
-          quantity: selectedQty,
-        },
-      });
-      state.cart = updatedCart;
-      updateHeaderBadges();
-      document.dispatchEvent(new CustomEvent("modave:cart-updated"));
-      showToast(`${product.name} (${selectedSize} / ${selectedColor}) added to bag.`);
-      openDrawer();
+      await addVariantToCart(
+        activeVariant.id,
+        selectedQty,
+        `${product.name} (${selectedSize} / ${selectedColor})`
+      );
       renderProductDetailView(onBack);
     } catch (err) {
       errBox.textContent = err.message;
