@@ -42,7 +42,7 @@ def _unsplash(photo_id: str) -> str:
 
 
 SEED_PRODUCTS = [
-    # ==================== MEN (6) ====================
+    # ==================== MEN (12) ====================
     {
         "slug": "linen-resort-shirt",
         "sku": "MDV-M-101",
@@ -61,8 +61,7 @@ SEED_PRODUCTS = [
         "image_url": "/static/images/linen-resort-shirt.webp",
         "gallery_images": [
             "/static/images/linen-resort-shirt.webp",
-            _unsplash("photo-1596755094514-f87e34085b2c"),
-            _unsplash("photo-1602810318383-e386cc2a3ccf"),
+            "/static/images/editorial/men-beige-corduroy-shirt.webp",
         ],
         "badge": "BESTSELLER",
         "sizes": ["S", "M", "L", "XL"],
@@ -90,7 +89,6 @@ SEED_PRODUCTS = [
         "image_url": "/static/images/classic-crew-tee.webp",
         "gallery_images": [
             "/static/images/classic-crew-tee.webp",
-            _unsplash("photo-1583743814966-8936f5b7be1a"),
         ],
         "badge": "ESSENTIAL",
         "sizes": ["S", "M", "L", "XL"],
@@ -117,8 +115,7 @@ SEED_PRODUCTS = [
         "image_url": "/static/images/limited-bomber-jacket.webp",
         "gallery_images": [
             "/static/images/limited-bomber-jacket.webp",
-            _unsplash("photo-1551028719-00167b16eac5"),
-            _unsplash("photo-1591047139829-d91aecb6caea"),
+            "/static/images/editorial/men-black-belted-biker.webp",
         ],
         "badge": "LIMITED",
         "sizes": ["S", "M", "L", "XL"],
@@ -144,7 +141,6 @@ SEED_PRODUCTS = [
         "image_url": "/static/images/slim-fit-chinos.webp",
         "gallery_images": [
             "/static/images/slim-fit-chinos.webp",
-            _unsplash("photo-1617137968427-85924c800a22"),
         ],
         "badge": "",
         "sizes": ["S", "M", "L", "XL"],
@@ -155,213 +151,515 @@ SEED_PRODUCTS = [
         ],
     },
     {
-        "slug": "merino-knit-crewneck",
+        "slug": "wine-corduroy-relaxed-shirt",
         "sku": "MDV-M-105",
-        "name": "Merino Knit Crewneck",
+        "name": "Wine Corduroy Relaxed-Fit Shirt",
         "category": "Men",
-        "price": 2799,
-        "original_price": 3399,
-        "short_description": "Fine-gauge extra-fine merino wool pullover with ribbed cuffs and seamless drape.",
+        "price": 1699,
+        "original_price": 2199,
+        "short_description": "Fine-wale cotton corduroy overshirt in deep burgundy wine with relaxed drape.",
         "description": (
-            "Knitted from 100% Australian extra-fine merino yarn for natural thermoregulation "
-            "and featherlight warmth. Ideal layered over crisp shirting or worn solo."
+            "Crafted from plush 14-wale organic cotton corduroy with a classic point collar, "
+            "tonal horn-effect buttons, and curved hem for effortless layering over knitwear."
         ),
-        "fabric_care": "100% Extra-Fine Merino Wool · Hand wash cold flat dry",
-        "fit_notes": "Classic regular fit.",
-        "image_url": _unsplash("photo-1576566588028-4147f3842f27"),
+        "fabric_care": "100% Cotton Corduroy · Machine wash cold inside out",
+        "fit_notes": "Relaxed fit. Model is 6'1\" wearing size M.",
+        "image_url": "/static/images/editorial/men-wine-corduroy-shirt.webp",
         "gallery_images": [
-            _unsplash("photo-1576566588028-4147f3842f27"),
-            _unsplash("photo-1516826957135-700dedea698c"),
+            "/static/images/editorial/men-wine-corduroy-shirt.webp",
+            "/static/images/editorial/men-beige-corduroy-shirt.webp",
         ],
         "badge": "NEW",
         "sizes": ["S", "M", "L", "XL"],
         "colors": [
-            ("Oatmeal", "#ddd5c7", 8),
-            ("Charcoal", "#2b2b2e", 6),
+            ("Wine", "#3d121d", 10),
+            ("Dark Green", "#172620", 8),
+            ("Beige", "#bfa98f", 7),
         ],
     },
     {
-        "slug": "structured-wool-overcoat",
+        "slug": "dark-green-corduroy-relaxed-shirt",
         "sku": "MDV-M-106",
-        "name": "Structured Wool Overcoat",
+        "name": "Dark Green Corduroy Relaxed-Fit Shirt",
         "category": "Men",
-        "price": 5999,
-        "original_price": 7499,
-        "short_description": "Full-length double-faced wool-blend coat with clean notched lapels.",
+        "price": 1699,
+        "original_price": 2199,
+        "short_description": "Deep forest corduroy shirt cut for structured yet relaxed winter layering.",
         "description": (
-            "An architectural outer layer tailored in brushed Italian wool-blend melton. "
-            "Designed with concealed horn buttons, interior welt pockets, and smooth satin lining."
+            "Tailored in soft brushed micro-corduroy with a refined matte finish, single chest pocket, "
+            "and adjustable buttoned cuffs."
         ),
-        "fabric_care": "75% Virgin Wool, 25% Polyamide · Dry clean only",
-        "fit_notes": "Tailored over-suit cut. True to size.",
-        "image_url": _unsplash("photo-1507679799987-c73779587ccf"),
+        "fabric_care": "100% Cotton Corduroy · Machine wash cold gentle",
+        "fit_notes": "Relaxed tailored silhouette.",
+        "image_url": "/static/images/editorial/men-green-corduroy-shirt.webp",
         "gallery_images": [
-            _unsplash("photo-1507679799987-c73779587ccf"),
-            _unsplash("photo-1591047139829-d91aecb6caea"),
+            "/static/images/editorial/men-green-corduroy-shirt.webp",
+            "/static/images/editorial/men-green-cotton-shirt.webp",
         ],
-        "badge": "LIMITED",
+        "badge": "NEW",
         "sizes": ["S", "M", "L", "XL"],
         "colors": [
-            ("Espresso", "#33261f", 4),
-            ("Noir", "#141416", 6),
+            ("Dark Green", "#172620", 9),
+            ("Wine", "#3d121d", 6),
         ],
     },
-    # ==================== WOMEN (6) ====================
     {
-        "slug": "tailored-wool-blend-blazer",
-        "sku": "MDV-W-201",
-        "name": "Tailored Wool-Blend Blazer",
-        "category": "Women",
+        "slug": "beige-corduroy-relaxed-shirt",
+        "sku": "MDV-M-107",
+        "name": "Beige Corduroy Relaxed-Fit Shirt",
+        "category": "Men",
+        "price": 1699,
+        "original_price": 2199,
+        "short_description": "Warm sand-beige corduroy button-down styled for versatile tonal layering.",
+        "description": (
+            "Soft tactile corduroy cut in a modern boxy-relaxed block that pairs cleanly over "
+            "ribbed tees and textured knits."
+        ),
+        "fabric_care": "100% Cotton Corduroy · Machine wash cold",
+        "fit_notes": "Relaxed fit. True to size.",
+        "image_url": "/static/images/editorial/men-beige-corduroy-shirt.webp",
+        "gallery_images": [
+            "/static/images/editorial/men-beige-corduroy-shirt.webp",
+            "/static/images/editorial/men-wine-corduroy-shirt.webp",
+        ],
+        "badge": "NEW",
+        "sizes": ["S", "M", "L", "XL"],
+        "colors": [
+            ("Beige", "#bfa98f", 11),
+            ("Wine", "#3d121d", 5),
+        ],
+    },
+    {
+        "slug": "dark-green-relaxed-cotton-shirt",
+        "sku": "MDV-M-108",
+        "name": "Dark Green Solid Relaxed-Fit Cotton Shirt",
+        "category": "Men",
+        "price": 1299,
+        "original_price": 1699,
+        "short_description": "Crisp enzyme-washed cotton twill shirt with tonal utility chest pocket.",
+        "description": (
+            "Breathable mid-weight cotton shirting finished for softness and minimal creasing, "
+            "ideal tucked into denim or worn open as a light layer."
+        ),
+        "fabric_care": "100% Combed Cotton · Machine wash cold · Warm iron",
+        "fit_notes": "Relaxed everyday fit.",
+        "image_url": "/static/images/editorial/men-green-cotton-shirt.webp",
+        "gallery_images": [
+            "/static/images/editorial/men-green-cotton-shirt.webp",
+            "/static/images/editorial/men-green-corduroy-shirt.webp",
+        ],
+        "badge": "NEW",
+        "sizes": ["S", "M", "L", "XL"],
+        "colors": [
+            ("Dark Green", "#1e302a", 12),
+            ("Obsidian", "#141416", 8),
+        ],
+    },
+    {
+        "slug": "dark-brown-shearling-leather-jacket",
+        "sku": "MDV-M-109",
+        "name": "Dark Brown Fur-Collar Faux Leather Jacket",
+        "category": "Men",
+        "price": 4999,
+        "original_price": 5999,
+        "short_description": "Heritage aviator-inspired faux-leather blouson with plush shearling collar.",
+        "description": (
+            "Structured matte-grain vegan leather jacket elevated with a tonal faux-shearling collar, "
+            "heavyweight metal zip closure, and warm quilted interior lining."
+        ),
+        "fabric_care": "100% Polyurethane Coated Shell · Wipe clean with damp cloth",
+        "fit_notes": "Relaxed aviator fit for winter layering.",
+        "image_url": "/static/images/editorial/men-brown-shearling-leather.webp",
+        "gallery_images": [
+            "/static/images/editorial/men-brown-shearling-leather.webp",
+            "/static/images/editorial/men-brown-textured-bomber.webp",
+        ],
+        "badge": "TRENDING",
+        "sizes": ["S", "M", "L", "XL"],
+        "colors": [
+            ("Dark Brown", "#36261d", 6),
+            ("Black", "#151517", 5),
+        ],
+    },
+    {
+        "slug": "black-shearling-bomber-jacket",
+        "sku": "MDV-M-110",
+        "name": "Black Fur-Collar Relaxed-Fit Jacket",
+        "category": "Men",
         "price": 3499,
         "original_price": 4299,
-        "short_description": "Single-breasted architectural blazer with crisp lapels and breathable cupro lining.",
+        "short_description": "Varsity-accented faux-leather bomber topped with contrast cream shearling collar.",
         "description": (
-            "Precision-tailored for desk-to-evening versatility. Features lightly padded shoulders, "
-            "welt pockets, and a fluid drape in crease-resistant suiting fabric."
+            "Contemporary streetwear outerwear featuring embroidered atelier patches, ribbed cuffs, "
+            "and a plush detachable-look cream faux-fur collar."
         ),
-        "fabric_care": "55% Wool, 42% Recycled Polyester, 3% Elastane · Dry clean only",
-        "fit_notes": "Relaxed structured tailoring. Size down for a closer fit.",
-        "image_url": _unsplash("photo-1539109136881-3be0616acf4b"),
+        "fabric_care": "100% Polyurethane Coated Viscose · Spot clean only",
+        "fit_notes": "Boxy relaxed fit.",
+        "image_url": "/static/images/editorial/men-black-shearling-bomber.webp",
         "gallery_images": [
-            _unsplash("photo-1539109136881-3be0616acf4b"),
-            _unsplash("photo-1485968579580-b6d095142e6e"),
+            "/static/images/editorial/men-black-shearling-bomber.webp",
+            "/static/images/editorial/men-black-belted-biker.webp",
+        ],
+        "badge": "TRENDING",
+        "sizes": ["S", "M", "L", "XL"],
+        "colors": [
+            ("Black / Cream", "#19191b", 7),
+        ],
+    },
+    {
+        "slug": "dark-brown-textured-bomber-jacket",
+        "sku": "MDV-M-111",
+        "name": "Dark Brown Textured Faux-Leather Bomber",
+        "category": "Men",
+        "price": 2999,
+        "original_price": 3699,
+        "short_description": "Distressed-grain dark brown flight bomber with tonal collar trim.",
+        "description": (
+            "Sleek boxy flight jacket cut from supple textured faux-leather with slant welt pockets, "
+            "elasticated hem, and effortless vintage character."
+        ),
+        "fabric_care": "100% Polyurethane Shell · Wipe clean with dry soft cloth",
+        "fit_notes": "Relaxed cropped silhouette.",
+        "image_url": "/static/images/editorial/men-brown-textured-bomber.webp",
+        "gallery_images": [
+            "/static/images/editorial/men-brown-textured-bomber.webp",
+            "/static/images/editorial/men-brown-shearling-leather.webp",
+        ],
+        "badge": "TRENDING",
+        "sizes": ["S", "M", "L", "XL"],
+        "colors": [
+            ("Dark Brown", "#3a2923", 8),
+            ("Obsidian", "#161618", 6),
+        ],
+    },
+    {
+        "slug": "black-solid-belted-biker-jacket",
+        "sku": "MDV-M-112",
+        "name": "Black Solid Faux-Leather Biker Jacket",
+        "category": "Men",
+        "price": 3499,
+        "original_price": 4199,
+        "short_description": "High-collar architectural moto jacket with asymmetrical zip pocket and belted hem.",
+        "description": (
+            "Sharp minimalist moto silhouette featuring an oversized funnel zip collar, "
+            "curved chest pocket hardware, and buckled waist belt."
+        ),
+        "fabric_care": "100% Polyurethane Coated Shell · Spot clean only",
+        "fit_notes": "Relaxed structured fit.",
+        "image_url": "/static/images/editorial/men-black-belted-biker.webp",
+        "gallery_images": [
+            "/static/images/editorial/men-black-belted-biker.webp",
+            "/static/images/editorial/men-black-shearling-bomber.webp",
+        ],
+        "badge": "TRENDING",
+        "sizes": ["S", "M", "L", "XL"],
+        "colors": [
+            ("Jet Black", "#121214", 9),
+        ],
+    },
+    # ==================== WOMEN (12) ====================
+    {
+        "slug": "women-black-faux-leather-biker",
+        "sku": "MDV-W-201",
+        "name": "Black Faux-Leather Biker Jacket",
+        "category": "Women",
+        "price": 2299,
+        "original_price": 2899,
+        "short_description": "Classic notched-lapel moto jacket in supple grained black faux leather.",
+        "description": (
+            "Architectural biker silhouette finished with tonal snap lapels, zipped cuffs, "
+            "and adjustable side waist tabs for sharp day-to-night styling."
+        ),
+        "fabric_care": "100% Polyurethane Coated Viscose · Wipe clean with damp cloth",
+        "fit_notes": "Tailored relaxed fit. True to size.",
+        "image_url": "/static/images/editorial/women-black-biker-jacket.webp",
+        "gallery_images": [
+            "/static/images/editorial/women-black-biker-jacket.webp",
+            "/static/images/editorial/women-black-tailored-biker.webp",
         ],
         "badge": "NEW",
         "sizes": ["XS", "S", "M", "L"],
         "colors": [
-            ("Noir", "#141414", 8),
-            ("Camel", "#b69168", 5),
-            ("Oat", "#dfd6c7", 4),
+            ("Obsidian", "#141416", 10),
+            ("Burgundy", "#4a1c24", 6),
         ],
     },
     {
-        "slug": "silk-drape-summer-dress",
+        "slug": "women-black-solid-biker",
         "sku": "MDV-W-202",
-        "name": "Silk-Drape Summer Dress",
+        "name": "Black Solid Faux-Leather Biker Jacket",
         "category": "Women",
-        "price": 2499,
-        "original_price": 2999,
-        "short_description": "Bias-cut midi silhouette in fluid viscose-silk blend with subtle sheen.",
+        "price": 2299,
+        "original_price": 2899,
+        "short_description": "Clean cropped moto silhouette crafted to pair with high-waisted denim and trousers.",
         "description": (
-            "Designed to skim the silhouette effortlessly, this bias-cut midi dress features "
-            "adjustable fine straps, French seams, and an understated liquid drape."
+            "Minimalist matte-sheen leather-effect jacket with structured shoulders, "
+            "full satin lining, and sleek silver-tone zip hardware."
         ),
-        "fabric_care": "75% EcoVero Viscose, 25% Mulberry Silk · Hand wash cold",
-        "fit_notes": "Bias-cut fluid drape. True to size.",
-        "image_url": _unsplash("photo-1595777457583-95e059d581b8"),
+        "fabric_care": "100% Polyurethane Coated Shell · Spot clean only",
+        "fit_notes": "Slightly cropped waist length.",
+        "image_url": "/static/images/editorial/women-black-tailored-biker.webp",
         "gallery_images": [
-            _unsplash("photo-1595777457583-95e059d581b8"),
-            _unsplash("photo-1515886657613-9f3515b0c78f"),
+            "/static/images/editorial/women-black-tailored-biker.webp",
+            "/static/images/editorial/women-black-biker-jacket.webp",
         ],
         "badge": "BESTSELLER",
         "sizes": ["XS", "S", "M", "L"],
         "colors": [
-            ("Champagne", "#dec8a6", 7),
-            ("Obsidian", "#151517", 10),
+            ("Noir", "#151517", 9),
         ],
     },
     {
-        "slug": "pleated-atelier-trousers",
+        "slug": "women-burgundy-leather-jacket",
         "sku": "MDV-W-203",
-        "name": "Pleated Atelier Trousers",
+        "name": "Burgundy Faux-Leather Collar Jacket",
         "category": "Women",
-        "price": 2699,
-        "original_price": None,
-        "short_description": "High-waisted double-pleat wide-leg trousers with elongated drape.",
+        "price": 2299,
+        "original_price": 2799,
+        "short_description": "Deep oxblood-burgundy cropped jacket with minimalist snap-front placket.",
         "description": (
-            "Tailored with twin front pleats and an elongated wide leg that creates sharp movement. "
-            "Finished with a concealed hook-and-bar closure and side-seam pockets."
+            "Rich seasonal burgundy outerwear cut in a relaxed boxy block with point collar, "
+            "concealed press-stud closure, and angled welt pockets."
         ),
-        "fabric_care": "70% Tencel Lyocell, 30% Linen · Gentle cold wash",
-        "fit_notes": "High-rise wide leg. Inseam 31 inches.",
-        "image_url": _unsplash("photo-1509631179647-0177331693ae"),
+        "fabric_care": "100% Polyurethane Coated Viscose · Wipe clean",
+        "fit_notes": "Boxy modern fit.",
+        "image_url": "/static/images/editorial/women-burgundy-leather-jacket.webp",
         "gallery_images": [
-            _unsplash("photo-1509631179647-0177331693ae"),
-            _unsplash("photo-1594633312681-425c7b97ccd1"),
+            "/static/images/editorial/women-burgundy-leather-jacket.webp",
+            "/static/images/editorial/women-brown-textured-biker.webp",
+        ],
+        "badge": "TRENDING",
+        "sizes": ["XS", "S", "M", "L"],
+        "colors": [
+            ("Burgundy", "#471921", 8),
+            ("Dark Brown", "#38241d", 5),
+        ],
+    },
+    {
+        "slug": "women-dark-brown-textured-biker",
+        "sku": "MDV-W-204",
+        "name": "Dark Brown Textured Faux-Leather Biker",
+        "category": "Women",
+        "price": 2299,
+        "original_price": 2799,
+        "short_description": "High-gloss crinkled espresso biker jacket with wide buckled waist belt.",
+        "description": (
+            "Textured espresso leather-effect jacket detailed with asymmetrical diagonal zip, "
+            "notched collar snaps, and statement buckle belt."
+        ),
+        "fabric_care": "100% Polyurethane Shell · Wipe clean with dry cloth",
+        "fit_notes": "Tailored silhouette.",
+        "image_url": "/static/images/editorial/women-brown-textured-biker.webp",
+        "gallery_images": [
+            "/static/images/editorial/women-brown-textured-biker.webp",
+            "/static/images/editorial/women-burgundy-leather-jacket.webp",
+        ],
+        "badge": "TRENDING",
+        "sizes": ["XS", "S", "M", "L"],
+        "colors": [
+            ("Dark Brown", "#36221b", 7),
+        ],
+    },
+    {
+        "slug": "women-ivory-faux-fur-jacket",
+        "sku": "MDV-W-205",
+        "name": "Ivory Faux-Fur Frog-Fastening Jacket",
+        "category": "Women",
+        "price": 2599,
+        "original_price": 3299,
+        "short_description": "Cloud-soft ivory plush faux-fur jacket accented with contrast frog clasps.",
+        "description": (
+            "Opulent cropped winter layer spun in ultra-plush ivory faux fur with tailored "
+            "contrast piping and artisanal frog-knot front fastenings."
+        ),
+        "fabric_care": "100% Recycled Polyester Faux Fur · Dry clean only",
+        "fit_notes": "Cropped voluminous fit.",
+        "image_url": "/static/images/editorial/women-ivory-faux-fur.webp",
+        "gallery_images": [
+            "/static/images/editorial/women-ivory-faux-fur.webp",
+            "/static/images/editorial/women-offwhite-crop-jacket.webp",
         ],
         "badge": "NEW",
         "sizes": ["XS", "S", "M", "L"],
         "colors": [
-            ("Warm Ivory", "#ede7dc", 6),
-            ("Charcoal", "#2c2c30", 9),
+            ("Ivory", "#f4f1ea", 8),
         ],
     },
     {
-        "slug": "belted-trench-coat",
-        "sku": "MDV-W-204",
-        "name": "Belted Trench Coat",
+        "slug": "women-beige-patterned-faux-fur",
+        "sku": "MDV-W-206",
+        "name": "Beige Patterned Faux-Fur Jacket",
         "category": "Women",
-        "price": 4899,
-        "original_price": 5999,
-        "short_description": "Double-breasted storm-flap trench cut in water-resistant organic gabardine.",
+        "price": 2599,
+        "original_price": 3299,
+        "short_description": "Tactile tipped-beige faux-fur coat with cozy funnel collar and hidden hooks.",
         "description": (
-            "A modern reinterpretation of the heritage trench featuring storm flaps, belted waist, "
-            "adjustable cuff straps, and breathable cotton-twill lining."
+            "Statement cold-weather layer crafted in rich multi-tonal beige faux fur with "
+            "concealed hook-and-eye closures and smooth satin lining."
         ),
-        "fabric_care": "100% Organic Cotton Gabardine · Dry clean recommended",
-        "fit_notes": "Relaxed belted fit designed to layer over knitwear.",
-        "image_url": _unsplash("photo-1539533018447-63fcce2678e3"),
+        "fabric_care": "100% Polyester Faux Fur · Dry clean recommended",
+        "fit_notes": "Relaxed hip-length cut.",
+        "image_url": "/static/images/editorial/women-beige-animal-faux-fur.webp",
         "gallery_images": [
-            _unsplash("photo-1539533018447-63fcce2678e3"),
-            _unsplash("photo-1539109136881-3be0616acf4b"),
+            "/static/images/editorial/women-beige-animal-faux-fur.webp",
+            "/static/images/editorial/women-espresso-faux-fur.webp",
+        ],
+        "badge": "NEW",
+        "sizes": ["XS", "S", "M", "L"],
+        "colors": [
+            ("Warm Beige", "#b89f85", 7),
+            ("Dark Brown", "#442c1d", 6),
+        ],
+    },
+    {
+        "slug": "women-espresso-faux-fur-jacket",
+        "sku": "MDV-W-207",
+        "name": "Dark Brown Plush Faux-Fur Jacket",
+        "category": "Women",
+        "price": 2599,
+        "original_price": 3299,
+        "short_description": "Rich espresso-brown faux-fur short coat with sculpted notched collar.",
+        "description": (
+            "Plush deep-brown outerwear designed to anchor relaxed wide-leg denim or evening "
+            "tailoring with effortless Aspen glamour."
+        ),
+        "fabric_care": "100% Polyester Faux Fur · Dry clean only",
+        "fit_notes": "Relaxed fit. True to size.",
+        "image_url": "/static/images/editorial/women-espresso-faux-fur.webp",
+        "gallery_images": [
+            "/static/images/editorial/women-espresso-faux-fur.webp",
+            "/static/images/editorial/women-brown-suede-coat.webp",
+        ],
+        "badge": "NEW",
+        "sizes": ["XS", "S", "M", "L"],
+        "colors": [
+            ("Dark Brown", "#442c1d", 8),
+        ],
+    },
+    {
+        "slug": "women-brown-longline-suede-coat",
+        "sku": "MDV-W-208",
+        "name": "Brown Double-Breasted Longline Suede Coat",
+        "category": "Women",
+        "price": 3499,
+        "original_price": 4499,
+        "short_description": "Full-length shearling-trimmed faux-suede overcoat with dramatic lapels.",
+        "description": (
+            "Elongated winter statement coat combining velvety chestnut faux-suede exterior "
+            "with plush shearling-lined lapels, cuffs, and deep welt pockets."
+        ),
+        "fabric_care": "100% Polyester Faux Suede & Shearling · Dry clean only",
+        "fit_notes": "Longline relaxed silhouette.",
+        "image_url": "/static/images/editorial/women-brown-suede-coat.webp",
+        "gallery_images": [
+            "/static/images/editorial/women-brown-suede-coat.webp",
+            "/static/images/editorial/women-espresso-faux-fur.webp",
         ],
         "badge": "LIMITED",
         "sizes": ["XS", "S", "M", "L"],
         "colors": [
-            ("Warm Trench", "#b99c7b", 5),
-            ("Midnight", "#1c2029", 6),
+            ("Chestnut", "#6e4c36", 6),
         ],
     },
     {
-        "slug": "cashmere-touch-lounge-set",
-        "sku": "MDV-W-205",
-        "name": "Cashmere-Touch Knit Set",
+        "slug": "women-noir-faux-leather-bomber",
+        "sku": "MDV-W-209",
+        "name": "Noir Oversized Faux-Leather Bomber",
         "category": "Women",
-        "price": 3199,
-        "original_price": 3899,
-        "short_description": "Soft brushed-knit relaxed cardigan and wide trouser ensemble.",
+        "price": 1999,
+        "original_price": 2599,
+        "short_description": "Voluminous dropped-shoulder leather-effect bomber with gathered cuffs.",
         "description": (
-            "Spun from ultra-soft modal-wool blend for cloud-like comfort without losing structure. "
-            "Effortlessly transitions from travel to relaxed city errands."
+            "Architectural cropped bomber cut in matte charcoal-noir vegan leather featuring "
+            "generous raglan sleeves, stand collar, and elasticated blouson hem."
         ),
-        "fabric_care": "60% Modal, 30% Nylon, 10% Wool · Hand wash cold flat dry",
-        "fit_notes": "Relaxed lounge silhouette.",
-        "image_url": _unsplash("photo-1525507119028-ed4c629a60a3"),
+        "fabric_care": "100% Polyurethane Coated Shell · Wipe clean with damp cloth",
+        "fit_notes": "Oversized cropped fit.",
+        "image_url": "/static/images/editorial/women-noir-leather-bomber.webp",
         "gallery_images": [
-            _unsplash("photo-1525507119028-ed4c629a60a3"),
-            _unsplash("photo-1490481651871-ab68de25d43d"),
+            "/static/images/editorial/women-noir-leather-bomber.webp",
+            "/static/images/editorial/women-black-stripe-biker.webp",
+        ],
+        "badge": "TRENDING",
+        "sizes": ["XS", "S", "M", "L"],
+        "colors": [
+            ("Charcoal Noir", "#26282a", 10),
+        ],
+    },
+    {
+        "slug": "women-black-stripe-biker-jacket",
+        "sku": "MDV-W-210",
+        "name": "Black Stripe-Detailed Biker Jacket",
+        "category": "Women",
+        "price": 1999,
+        "original_price": 2499,
+        "short_description": "Motorsport-inspired cropped leather-effect jacket with ivory & crimson stripes.",
+        "description": (
+            "Sleek cafe-racer silhouette featuring snap-tab band collar, crisp contrast chest "
+            "and sleeve racing stripes, and tailored cropped hem."
+        ),
+        "fabric_care": "100% Polyurethane Coated Viscose · Spot clean only",
+        "fit_notes": "Cropped fitted silhouette.",
+        "image_url": "/static/images/editorial/women-black-stripe-biker.webp",
+        "gallery_images": [
+            "/static/images/editorial/women-black-stripe-biker.webp",
+            "/static/images/editorial/women-brown-stripe-biker.webp",
+        ],
+        "badge": "TRENDING",
+        "sizes": ["XS", "S", "M", "L"],
+        "colors": [
+            ("Black / Crimson", "#26282b", 9),
+            ("Dark Brown / Ivory", "#45332b", 7),
+        ],
+    },
+    {
+        "slug": "women-brown-stripe-biker-jacket",
+        "sku": "MDV-W-211",
+        "name": "Dark Brown Stripe-Detailed Biker Jacket",
+        "category": "Women",
+        "price": 1999,
+        "original_price": 2499,
+        "short_description": "Espresso moto-racing cropped jacket accented with bold ivory stripe panels.",
+        "description": (
+            "Sport-tailored vegan leather jacket combining rich dark brown body panels with "
+            "contrast ivory piping and snap collar tab."
+        ),
+        "fabric_care": "100% Polyurethane Coated Viscose · Wipe clean",
+        "fit_notes": "Slim cropped moto fit.",
+        "image_url": "/static/images/editorial/women-brown-stripe-biker.webp",
+        "gallery_images": [
+            "/static/images/editorial/women-brown-stripe-biker.webp",
+            "/static/images/editorial/women-black-stripe-biker.webp",
+        ],
+        "badge": "TRENDING",
+        "sizes": ["XS", "S", "M", "L"],
+        "colors": [
+            ("Dark Brown", "#45332b", 8),
+        ],
+    },
+    {
+        "slug": "women-offwhite-solid-crop-jacket",
+        "sku": "MDV-W-212",
+        "name": "Off-White Solid Crop Jacket",
+        "category": "Women",
+        "price": 1999,
+        "original_price": 2499,
+        "short_description": "Sculpted ivory wool-touch cropped jacket with stand funnel collar.",
+        "description": (
+            "Clean minimalist outerwear in brushed ivory twill featuring raglan sleeves, "
+            "single tonal horn button, and crisp architectural proportions."
+        ),
+        "fabric_care": "80% Polyester, 20% Viscose · Dry clean recommended",
+        "fit_notes": "Boxy cropped fit.",
+        "image_url": "/static/images/editorial/women-offwhite-crop-jacket.webp",
+        "gallery_images": [
+            "/static/images/editorial/women-offwhite-crop-jacket.webp",
+            "/static/images/editorial/women-ivory-faux-fur.webp",
         ],
         "badge": "ESSENTIAL",
         "sizes": ["XS", "S", "M", "L"],
         "colors": [
-            ("Alabaster", "#f0ece3", 9),
-            ("Taupe", "#8f8377", 7),
-        ],
-    },
-    {
-        "slug": "satin-poplin-wrap-shirt",
-        "sku": "MDV-W-206",
-        "name": "Satin Poplin Wrap Shirt",
-        "category": "Women",
-        "price": 1899,
-        "original_price": 2299,
-        "short_description": "Crisp mercerized cotton poplin wrap blouse with sculptural tie waist.",
-        "description": (
-            "Architectural shirting with elongated French cuffs, tonal waist tie, and subtle lustre "
-            "from high-twist mercerized cotton poplin."
-        ),
-        "fabric_care": "100% Mercerized Cotton · Machine wash cold · Warm iron",
-        "fit_notes": "Adjustable waist wrap. True to size.",
-        "image_url": _unsplash("photo-1485968579580-b6d095142e6e"),
-        "gallery_images": [
-            _unsplash("photo-1485968579580-b6d095142e6e"),
-            _unsplash("photo-1509631179647-0177331693ae"),
-        ],
-        "badge": "",
-        "sizes": ["XS", "S", "M", "L"],
-        "colors": [
-            ("Pure White", "#f7f6f2", 11),
-            ("Noir", "#151517", 8),
+            ("Off-White", "#e9e5dc", 11),
         ],
     },
     # ==================== KIDS (6) ====================
@@ -679,164 +977,7 @@ SEED_PRODUCTS = [
             ("Smoked Noir", "#1b1b1d", 6),
         ],
     },
-    # ==================== TRENDING EDIT (3 PER SECTION) ====================
-    {
-        "slug": "rib-knit-retro-polo",
-        "sku": "MDV-M-107",
-        "name": "Rib-Knit Retro Polo",
-        "category": "Men",
-        "price": 1999,
-        "original_price": 2499,
-        "short_description": "Fine-ribbed cotton-blend Johnny-collar polo with relaxed retro-sport drape.",
-        "description": (
-            "Woven in a breathable vertical rib knit with a buttonless open Johnny collar, "
-            "dropped shoulders, and clean tubular cuffs for effortless modern smart-casual layering."
-        ),
-        "fabric_care": "70% Organic Cotton, 30% Viscose · Machine wash cold flat dry",
-        "fit_notes": "Relaxed modern fit. True to size.",
-        "image_url": _unsplash("photo-1586363104862-3a5e2ab60d99"),
-        "gallery_images": [
-            _unsplash("photo-1586363104862-3a5e2ab60d99"),
-            _unsplash("photo-1598033129183-c4f50c736f10"),
-        ],
-        "badge": "TRENDING",
-        "sizes": ["S", "M", "L", "XL"],
-        "colors": [
-            ("Ecru", "#ece6d8", 10),
-            ("Forest", "#2c3d32", 7),
-            ("Obsidian", "#161618", 8),
-        ],
-    },
-    {
-        "slug": "boxy-utility-overshirt",
-        "sku": "MDV-M-108",
-        "name": "Boxy Utility Overshirt",
-        "category": "Men",
-        "price": 2899,
-        "original_price": 3499,
-        "short_description": "Heavyweight brushed twill overshirt with twin bellows pockets and boxy cut.",
-        "description": (
-            "Designed to bridge the gap between crisp shirting and light outerwear. "
-            "Constructed in 310 GSM enzyme-washed cotton twill with concealed placket snaps."
-        ),
-        "fabric_care": "100% Brushed Cotton Twill · Machine wash cold",
-        "fit_notes": "Boxy relaxed cut designed for layering over tees.",
-        "image_url": _unsplash("photo-1620799140408-edc6dcb6d633"),
-        "gallery_images": [
-            _unsplash("photo-1620799140408-edc6dcb6d633"),
-            _unsplash("photo-1521572163474-6864f9cf17ab"),
-        ],
-        "badge": "TRENDING",
-        "sizes": ["S", "M", "L", "XL"],
-        "colors": [
-            ("Stone Khaki", "#bfb49f", 9),
-            ("Slate Blue", "#3d4c5c", 6),
-        ],
-    },
-    {
-        "slug": "relaxed-harrington-jacket",
-        "sku": "MDV-M-109",
-        "name": "Relaxed Harrington Jacket",
-        "category": "Men",
-        "price": 3999,
-        "original_price": 4799,
-        "short_description": "Stand-collar zip blouson in water-repellent cotton gabardine with raglans.",
-        "description": (
-            "A contemporary spin on the heritage blouson featuring a two-button funnel collar, "
-            "angled welt pockets, and smooth breathable cotton-check lining."
-        ),
-        "fabric_care": "65% Cotton, 35% Recycled Nylon · Dry clean or gentle cold wash",
-        "fit_notes": "Relaxed cropped silhouette.",
-        "image_url": _unsplash("photo-1551488831-00ddcb6c6bd3"),
-        "gallery_images": [
-            _unsplash("photo-1551488831-00ddcb6c6bd3"),
-            _unsplash("photo-1556821840-3a63f95609a7"),
-        ],
-        "badge": "TRENDING",
-        "sizes": ["S", "M", "L", "XL"],
-        "colors": [
-            ("Espresso", "#3b2a22", 6),
-            ("Midnight", "#1a202c", 8),
-        ],
-    },
-    {
-        "slug": "oversized-moto-bomber",
-        "sku": "MDV-W-207",
-        "name": "Oversized Moto Bomber",
-        "category": "Women",
-        "price": 4699,
-        "original_price": 5699,
-        "short_description": "Sculptural grained faux-leather bomber with bold 80s-inspired shoulder line.",
-        "description": (
-            "Statement outerwear crafted from supple matte vegan leather with exaggerated shoulders, "
-            "gathered elasticated hem, and brushed antique zip hardware."
-        ),
-        "fabric_care": "100% Polyurethane Coated Viscose · Wipe clean with damp cloth",
-        "fit_notes": "Intentional oversized sculptural fit.",
-        "image_url": _unsplash("photo-1551232864-3f0890e580d9"),
-        "gallery_images": [
-            _unsplash("photo-1551232864-3f0890e580d9"),
-            _unsplash("photo-1544441893-675973e31985"),
-        ],
-        "badge": "TRENDING",
-        "sizes": ["XS", "S", "M", "L"],
-        "colors": [
-            ("Deep Espresso", "#32201b", 6),
-            ("Noir", "#141416", 9),
-        ],
-    },
-    {
-        "slug": "asymmetric-draped-midi-dress",
-        "sku": "MDV-W-208",
-        "name": "Asymmetric Draped Midi Dress",
-        "category": "Women",
-        "price": 3299,
-        "original_price": 3999,
-        "short_description": "One-shoulder satin-bias evening dress with fluid waterfall side drape.",
-        "description": (
-            "Cut on the bias for liquid movement, this asymmetric silhouette pairs a sculpted "
-            "one-shoulder neckline with an understated side gather and ankle-grazing hem."
-        ),
-        "fabric_care": "100% EcoVero Satin Viscose · Hand wash cold or dry clean",
-        "fit_notes": "Bias-cut skimming fit. True to size.",
-        "image_url": _unsplash("photo-1566174053879-31528523f8ae"),
-        "gallery_images": [
-            _unsplash("photo-1566174053879-31528523f8ae"),
-            _unsplash("photo-1572804013309-59a88b7e92f1"),
-        ],
-        "badge": "TRENDING",
-        "sizes": ["XS", "S", "M", "L"],
-        "colors": [
-            ("Burgundy", "#5c1f29", 5),
-            ("Obsidian", "#151517", 8),
-        ],
-    },
-    {
-        "slug": "textured-boucle-cardigan",
-        "sku": "MDV-W-209",
-        "name": "Textured Bouclé Cardigan",
-        "category": "Women",
-        "price": 2599,
-        "original_price": 3199,
-        "short_description": "Tactile looped bouclé-knit cropped jacket cardigan with contrast trims.",
-        "description": (
-            "Textured artisanal bouclé yarn knitted into a polished cropped silhouette featuring "
-            "raw-edge braided placket trim and brushed gold dome buttons."
-        ),
-        "fabric_care": "52% Cotton, 38% Recycled Acrylic, 10% Wool · Hand wash cold flat dry",
-        "fit_notes": "Boxy cropped silhouette.",
-        "image_url": _unsplash("photo-1434389677669-e08b4cac3105"),
-        "gallery_images": [
-            _unsplash("photo-1434389677669-e08b4cac3105"),
-            _unsplash("photo-1541099649105-f69ad21f3246"),
-        ],
-        "badge": "TRENDING",
-        "sizes": ["XS", "S", "M", "L"],
-        "colors": [
-            ("Ivory Cream", "#efe9dd", 7),
-            ("Charcoal", "#27272a", 6),
-        ],
-    },
+    # ==================== TRENDING EDIT (KIDS & ACCESSORIES) ====================
     {
         "slug": "retro-track-coord-set",
         "sku": "MDV-K-307",

@@ -84,7 +84,7 @@ cp .env.example .env
 
 ## 6. Database Setup
 
-The SQLite database is automatically initialized from `schema.sql` and seeded with 36 products (with multi-photo galleries and size/colour variants) plus a sample customer account when the Flask application starts.
+The SQLite database is automatically initialized from `schema.sql` and seeded with 42 products (with multi-photo galleries and size/colour variants) plus a sample customer account when the Flask application starts.
 
 - **Schema tables (`schema.sql`):**
   - `users` — customer accounts, hashed passwords, default shipping addresses
@@ -167,7 +167,7 @@ MODAVE/
 ## 9. Implemented Features
 
 - **Module 1 — User Authentication & Profile Management:** Registration, login, HTTP-only session authentication, Werkzeug password hashing, field validation, profile & default shipping address updates, password changes, and logout.
-- **Module 2 — Product Catalogue & Category Management:** 36 curated items (9 per collection) across `Men`, `Women`, `Kids`, and `Accessories` with live search, category filtering, trending/price/newest sorting, in-stock filtering, wishlist saving, colour swatches, hover lookbook previews, and stock badges.
+- **Module 2 — Product Catalogue & Category Management:** 42 curated items (12 Men, 12 Women, 9 Kids, 9 Accessories) with live search, category filtering, trending/price/newest sorting, in-stock filtering, wishlist saving, colour swatches, hover lookbook previews, quick-add sizing, and stock badges.
 - **Module 3 — Product Details & Variant Selection:** Dedicated product detail views (`/product/<slug>`) with colour swatches, size pills, real-time per-variant stock counts, out-of-stock prevention, fabric/fit notes, and SKU display.
 - **Module 4 — Shopping Cart Management:** Slide-over bag drawer, stock-validated add/update/remove operations, free-shipping progress bar (free above ₹2,000), server-authoritative pricing & included GST calculation, and automatic guest-to-user cart merge on login.
 - **Module 5 — Checkout & Order Management:** Validated Indian shipping address form, payment method selection (`COD`, simulated `UPI`, simulated `CARD`), atomic `BEGIN IMMEDIATE` stock deduction, unique order numbers (`MDV-YYYYMMDD-XXXXXX`), printable order confirmation, and per-customer order history.

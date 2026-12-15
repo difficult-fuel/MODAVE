@@ -2,14 +2,17 @@ def test_catalog_categories_search_sort_and_variants(client):
     res = client.get("/api/products")
     assert res.status_code == 200
     payload = res.get_json()
-    assert len(payload["products"]) == 36
+    assert len(payload["products"]) == 42
     assert len(payload["products"][0]["variants"]) > 0
     assert set(payload["counts"].keys()) == {"All", "Men", "Women", "Kids", "Accessories"}
 
     # Category filter
     women = client.get("/api/products?category=Women").get_json()["products"]
-    assert len(women) == 9
+    assert len(women) == 12
     assert all(p["category"] == "Women" for p in women)
+
+    men = client.get("/api/products?category=Men").get_json()["products"]
+    assert len(men) == 12
 
     # Trending sort surfaces TRENDING items first
     trending = client.get("/api/products?sort=trending").get_json()["products"]

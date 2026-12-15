@@ -25,13 +25,12 @@ const HERO_META = {
   Men: {
     eyebrow: "MENSWEAR ATELIER",
     headline: "EFFORTLESS ESSENTIALS.",
-    image: "/static/images/linen-resort-shirt.webp",
+    image: "/static/images/editorial/men-brown-shearling-leather.webp",
   },
   Women: {
     eyebrow: "WOMENSWEAR COLLECTION",
     headline: "A NEW EXPRESSION.",
-    image:
-      "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=80",
+    image: "/static/images/editorial/women-burgundy-leather-jacket.webp",
   },
   Kids: {
     eyebrow: "JUNIOR WARDROBE",
@@ -50,14 +49,13 @@ const HERO_META = {
 const COLLECTION_TILES = [
   {
     cat: "Men",
-    subtitle: "Tailored & Relaxed",
-    image: "/static/images/limited-bomber-jacket.webp",
+    subtitle: "Tailored & Outerwear",
+    image: "/static/images/editorial/men-brown-shearling-leather.webp",
   },
   {
     cat: "Women",
-    subtitle: "Fluid Silhouettes",
-    image:
-      "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=80",
+    subtitle: "Leather & Shearling",
+    image: "/static/images/editorial/women-brown-suede-coat.webp",
   },
   {
     cat: "Kids",
